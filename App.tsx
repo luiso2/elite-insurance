@@ -51,27 +51,44 @@ const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
 
     return (
         <>
-            <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
+            <motion.nav
+                initial={{ y: -100 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${scrolled ? 'bg-white/70 backdrop-blur-xl shadow-[0_1px_40px_rgba(0,0,0,0.06)] py-3' : 'bg-transparent py-5'}`}
+            >
                 <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
-                    <Link to="/" className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-8 sm:h-10 md:h-12 w-auto" />
+                    <Link to="/" className="flex items-center gap-3 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-8 sm:h-10 md:h-12 w-auto transition-transform duration-500 group-hover:scale-105" />
                     </Link>
 
                     <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-slate-600">
-                        <a href="#services" onClick={scrollToSection('services')} className="hover:text-elite-primary transition-colors cursor-pointer uppercase">Servicios</a>
-                        <a href="#process" onClick={scrollToSection('process')} className="hover:text-elite-primary transition-colors cursor-pointer uppercase">Proceso</a>
-                        <a href="#savings" onClick={scrollToSection('savings')} className="hover:text-elite-primary transition-colors cursor-pointer uppercase">Ahorro</a>
-                        <a href="#agents" onClick={scrollToSection('agents')} className="hover:text-elite-primary transition-colors cursor-pointer uppercase">Agentes</a>
-                        <button onClick={onOpenChat} className="px-6 py-2.5 bg-elite-dark text-white rounded-full hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 cursor-pointer flex items-center gap-2">
+                        {[
+                            { id: 'services', label: 'Servicios' },
+                            { id: 'process', label: 'Proceso' },
+                            { id: 'savings', label: 'Ahorro' },
+                            { id: 'agents', label: 'Agentes' },
+                        ].map((item) => (
+                            <a key={item.id} href={`#${item.id}`} onClick={scrollToSection(item.id)} className="relative hover:text-elite-primary transition-colors cursor-pointer uppercase group">
+                                {item.label}
+                                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-elite-primary transition-all duration-300 group-hover:w-full rounded-full"></span>
+                            </a>
+                        ))}
+                        <motion.button
+                            whileHover={{ scale: 1.03, y: -1 }}
+                            whileTap={{ scale: 0.97 }}
+                            onClick={onOpenChat}
+                            className="px-6 py-2.5 bg-elite-dark text-white rounded-full hover:bg-slate-800 shadow-lg hover:shadow-xl cursor-pointer flex items-center gap-2 transition-shadow"
+                        >
                             <Phone size={16} /> Cotizar Ahora
-                        </button>
+                        </motion.button>
                     </div>
 
                     <button className="md:hidden text-slate-900 p-2" onClick={() => setMenuOpen(true)} aria-label="Abrir menú">
                         <Menu />
                     </button>
                 </div>
-            </nav>
+            </motion.nav>
 
             <AnimatePresence>
                 {menuOpen && (
@@ -131,55 +148,65 @@ const LandingPage = () => {
     return (
         <>
             {/* Hero Section */}
-            <header className="relative h-screen flex items-end md:items-center justify-center overflow-hidden">
+            <header className="relative h-screen flex items-end md:items-center justify-center overflow-hidden noise-overlay">
                 <div className="absolute inset-0 z-0">
-                    <img
+                    <motion.img
                         src="/assets/images/210A1819.jpg"
                         alt="Hero Background Mobile"
                         className="block md:hidden w-full h-full object-cover object-center"
+                        initial={{ scale: 1.1 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
                     />
-                    <img
+                    <motion.img
                         src="/assets/images/210A1752.jpg"
                         alt="Hero Background Desktop"
                         className="hidden md:block w-full h-full object-cover object-center"
+                        initial={{ scale: 1.1 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#F5F5F7] via-[#F5F5F7]/60 to-white/30 md:bg-gradient-to-b md:from-white/60 md:via-white/40 md:to-[#F5F5F7]"></div>
                 </div>
 
                 <div className="relative z-10 container mx-auto px-6 text-center pb-16 md:pb-0 md:pt-20">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
+                        initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
                         <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-6 text-elite-dark">
                             Tranquilidad <br />
-                            <span className="italic font-normal text-2xl sm:text-3xl md:text-5xl block mt-3 bg-clip-text text-transparent bg-gradient-to-r from-elite-primary to-emerald-500 pb-2">
+                            <span className="italic font-normal text-2xl sm:text-3xl md:text-5xl block mt-3 text-gradient-elite pb-2">
                                 en estado líquido.
                             </span>
                         </h1>
                     </motion.div>
 
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.4 }}
-                        className="max-w-2xl mx-auto text-base md:text-xl text-slate-600 font-light leading-relaxed mb-10 glass-panel p-5 md:p-6 rounded-xl border-none"
+                        initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        className="max-w-2xl mx-auto text-base md:text-xl text-slate-600 font-light leading-relaxed mb-10 glass-panel p-5 md:p-6 rounded-2xl border-none"
                     >
                         Elite Insurance redefine la seguridad con una experiencia fluida, transparente y diseñada para adaptarse a tu vida, no al revés.
                     </motion.p>
 
                     <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.8, delay: 0.6 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8, delay: 0.9 }}
                         className="flex justify-center"
                     >
                         <a href="#services" onClick={scrollToSection('services')} className="group flex flex-col items-center gap-2 text-sm font-medium text-slate-400 hover:text-elite-dark transition-colors cursor-pointer">
-                            <span>DESCUBRE MÁS</span>
-                            <span className="p-3 border border-slate-300 rounded-full group-hover:border-elite-dark transition-colors bg-white/50 backdrop-blur-sm shadow-md group-hover:bg-white">
+                            <span className="tracking-widest text-[10px] uppercase">Descubre más</span>
+                            <motion.span
+                                animate={{ y: [0, 6, 0] }}
+                                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                                className="p-3 border border-slate-300/50 rounded-full group-hover:border-elite-primary transition-colors bg-white/50 backdrop-blur-sm shadow-lg group-hover:shadow-elite-primary/20"
+                            >
                                 <ArrowDown size={18} />
-                            </span>
+                            </motion.span>
                         </a>
                     </motion.div>
                 </div>
@@ -355,6 +382,21 @@ const App = () => {
             <Footer />
             <CookieBanner />
             <QuoteChatModal isOpen={showChat} onClose={() => setShowChat(false)} />
+
+            {/* Floating CTA Button */}
+            {!showChat && (
+                <motion.button
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ delay: 2, type: "spring", stiffness: 200 }}
+                    onClick={() => setShowChat(true)}
+                    className="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-16 sm:h-16 bg-elite-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-emerald-700 transition-colors animate-glow group"
+                    aria-label="Cotizar ahora"
+                >
+                    <Phone size={22} className="group-hover:scale-110 transition-transform" />
+                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full animate-pulse border-2 border-white"></span>
+                </motion.button>
+            )}
         </div>
     );
 };

@@ -154,10 +154,11 @@ const ServiceCard = ({ service, onQuote }: { service: typeof services[0]; onQuot
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className={`bg-white rounded-2xl border overflow-hidden transition-all duration-300 hover:shadow-xl group ${service.popular ? 'border-elite-primary/30 shadow-lg ring-1 ring-elite-primary/10' : 'border-slate-100 shadow-sm'}`}
+            initial={{ opacity: 0, y: 30, filter: 'blur(4px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className={`bg-white rounded-2xl border overflow-hidden hover-lift group ${service.popular ? 'border-elite-primary/30 shadow-lg ring-1 ring-elite-primary/10' : 'border-slate-100 shadow-sm'}`}
         >
             {service.popular && (
                 <div className="bg-elite-primary text-white text-center py-1.5 text-[10px] font-bold uppercase tracking-widest">
@@ -215,10 +216,10 @@ const ServiceCard = ({ service, onQuote }: { service: typeof services[0]; onQuot
                 {/* CTA */}
                 <button
                     onClick={onQuote}
-                    className={`w-full py-3 rounded-xl font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                    className={`w-full py-3 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 ${
                         service.popular
-                            ? 'bg-elite-primary text-white hover:bg-emerald-800 shadow-md hover:shadow-lg'
-                            : 'bg-slate-100 text-elite-dark hover:bg-elite-primary hover:text-white'
+                            ? 'bg-elite-primary text-white hover:bg-emerald-800 shadow-md hover:shadow-lg hover:scale-[1.02]'
+                            : 'bg-slate-100 text-elite-dark hover:bg-elite-primary hover:text-white hover:scale-[1.02] hover:shadow-md'
                     }`}
                 >
                     Cotizar Ahora <ArrowRight size={16} />

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Star, Quote, Share2 } from 'lucide-react';
 
 export const TestimonialsSection = () => {
@@ -58,7 +59,13 @@ export const TestimonialsSection = () => {
                         ))
                     ) : (
                         testimonials.map((t, i) => (
-                            <div key={i} className="p-5 sm:p-7 md:p-10 bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 relative group">
+                            <motion.div
+                                key={i}
+                                initial={{ opacity: 0, y: 30, filter: 'blur(4px)' }}
+                                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                                className="p-5 sm:p-7 md:p-10 bg-white rounded-2xl shadow-sm hover-lift relative group">
                                 <Quote className="absolute top-5 sm:top-8 right-5 sm:right-8 text-elite-primary/20" size={32} />
                                 <button
                                     onClick={() => handleShare(t.quote, t.author)}
@@ -76,7 +83,7 @@ export const TestimonialsSection = () => {
                                     <p className="font-bold text-elite-dark text-sm sm:text-base">{t.author}</p>
                                     <p className="text-[10px] text-elite-accent font-bold uppercase tracking-widest mt-1">{t.role}</p>
                                 </div>
-                            </div>
+                            </motion.div>
                         ))
                     )}
                 </div>
