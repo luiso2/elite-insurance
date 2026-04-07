@@ -58,8 +58,10 @@ const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${scrolled ? 'bg-white/70 backdrop-blur-xl shadow-[0_1px_40px_rgba(0,0,0,0.06)] py-3' : 'bg-transparent py-5'}`}
             >
                 <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
-                    <Link to="/" className="flex items-center gap-3 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-8 sm:h-10 md:h-12 w-auto transition-transform duration-500 group-hover:scale-105" />
+                    <Link to="/" className="flex items-center gap-2 sm:gap-3 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-7 sm:h-9 md:h-11 w-auto transition-transform duration-500 group-hover:scale-105" />
+                        <div className="w-px h-6 sm:h-8 bg-slate-300/50"></div>
+                        <img src="/assets/images/icg-logo.jpg" alt="Insurance Connection Group" className="h-6 sm:h-8 md:h-10 w-auto mix-blend-multiply transition-transform duration-500 group-hover:scale-105" />
                     </Link>
 
                     <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-slate-600">
@@ -170,18 +172,6 @@ const LandingPage = () => {
                 </div>
 
                 <div className="relative z-10 container mx-auto px-6 text-center pb-16 md:pb-0 md:pt-20">
-                    {/* Dual Logos */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                        className="flex items-center justify-center gap-4 sm:gap-6 mb-8 md:mb-10"
-                    >
-                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-10 sm:h-12 md:h-14 w-auto" />
-                        <div className="w-px h-8 sm:h-10 bg-slate-300/50"></div>
-                        <img src="/assets/images/icg-logo.jpg" alt="Insurance Connection Group" className="h-8 sm:h-10 md:h-12 w-auto mix-blend-multiply" />
-                    </motion.div>
-
                     <motion.div
                         initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
                         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
