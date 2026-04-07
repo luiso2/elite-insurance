@@ -179,7 +179,7 @@ const LandingPage = () => {
                     >
                         <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-10 sm:h-12 md:h-14 w-auto" />
                         <div className="w-px h-8 sm:h-10 bg-slate-300/50"></div>
-                        <img src="/assets/images/icg-logo.jpg" alt="Insurance Connection Group" className="h-8 sm:h-10 md:h-12 w-auto" />
+                        <img src="/assets/images/icg-logo.jpg" alt="Insurance Connection Group" className="h-8 sm:h-10 md:h-12 w-auto mix-blend-multiply" />
                     </motion.div>
 
                     <motion.div
