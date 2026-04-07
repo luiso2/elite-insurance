@@ -217,13 +217,13 @@ const LandingPage = () => {
                 <TrustBanner />
 
                 {/* 2. SERVICIOS — El usuario ve exactamente qué ofrecemos */}
-                <ServicesSection onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} />
+                <ServicesSection onOpenChat={(type) => document.dispatchEvent(new CustomEvent('open-chat', { detail: { insuranceType: type } }))} />
 
                 {/* 3. CTA #1 — Primera oportunidad de conversión */}
-                <FunnelCTA onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} variant="primary" />
+                <FunnelCTA onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat', { detail: {} }))} variant="primary" />
 
                 {/* 4. CÓMO FUNCIONA — Reduce fricción mostrando lo fácil que es */}
-                <HowItWorksSection onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} />
+                <HowItWorksSection onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat', { detail: {} }))} />
 
                 {/* 5. CREDIBILIDAD — Stats de impacto */}
                 <ImpactStats />
@@ -267,7 +267,7 @@ const LandingPage = () => {
                 </section>
 
                 {/* 8. CTA #2 — Segunda oportunidad */}
-                <FunnelCTA onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} variant="dark" />
+                <FunnelCTA onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat', { detail: {} }))} variant="dark" />
 
                 {/* 9. CONFIANZA — Oficina real, equipo real */}
                 <PhysicalPresenceSection />
@@ -353,6 +353,7 @@ const Footer = () => {
 
 const App = () => {
     const [showChat, setShowChat] = useState(false);
+    const [chatInsuranceType, setChatInsuranceType] = useState<string | undefined>();
     const location = useLocation();
 
     useEffect(() => {
@@ -361,14 +362,27 @@ const App = () => {
 
     // Listen for custom open-chat events from funnel CTAs
     useEffect(() => {
-        const handler = () => setShowChat(true);
+        const handler = (e: Event) => {
+            const detail = (e as CustomEvent).detail;
+            if (detail?.insuranceType) {
+                setChatInsuranceType(detail.insuranceType);
+            } else {
+                setChatInsuranceType(undefined);
+            }
+            setShowChat(true);
+        };
         document.addEventListener('open-chat', handler);
         return () => document.removeEventListener('open-chat', handler);
     }, []);
 
+    const openChat = (type?: string) => {
+        setChatInsuranceType(type);
+        setShowChat(true);
+    };
+
     return (
         <div className="min-h-screen bg-[#F5F5F7] text-slate-800 selection:bg-elite-primary selection:text-white font-sans">
-            <Navigation onOpenChat={() => setShowChat(true)} />
+            <Navigation onOpenChat={() => openChat()} />
 
             <Routes>
                 <Route path="/" element={<LandingPage />} />
@@ -381,7 +395,7 @@ const App = () => {
 
             <Footer />
             <CookieBanner />
-            <QuoteChatModal isOpen={showChat} onClose={() => setShowChat(false)} />
+            <QuoteChatModal isOpen={showChat} onClose={() => { setShowChat(false); setChatInsuranceType(undefined); }} preselectedType={chatInsuranceType} />
 
             {/* Floating CTA Button */}
             {!showChat && (

@@ -149,7 +149,7 @@ const services = [
     },
 ];
 
-const ServiceCard = ({ service, onQuote }: { service: typeof services[0]; onQuote: () => void }) => {
+const ServiceCard = ({ service, onQuote }: { service: typeof services[0]; onQuote: (type: string) => void }) => {
     const [expanded, setExpanded] = useState(false);
 
     return (
@@ -215,7 +215,7 @@ const ServiceCard = ({ service, onQuote }: { service: typeof services[0]; onQuot
 
                 {/* CTA */}
                 <button
-                    onClick={onQuote}
+                    onClick={() => onQuote(service.title)}
                     className={`w-full py-3 rounded-xl font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-300 ${
                         service.popular
                             ? 'bg-elite-primary text-white hover:bg-emerald-800 shadow-md hover:shadow-lg hover:scale-[1.02]'
@@ -229,7 +229,7 @@ const ServiceCard = ({ service, onQuote }: { service: typeof services[0]; onQuot
     );
 };
 
-export const ServicesSection = ({ onOpenChat }: { onOpenChat: () => void }) => (
+export const ServicesSection = ({ onOpenChat }: { onOpenChat: (type?: string) => void }) => (
     <section id="services" className="py-12 md:py-24 bg-[#F5F5F7] relative">
         <div className="container mx-auto px-4 sm:px-6">
             {/* Header */}
@@ -262,7 +262,7 @@ export const ServicesSection = ({ onOpenChat }: { onOpenChat: () => void }) => (
             >
                 <p className="text-sm text-slate-400 mb-4">¿No encuentras lo que buscas? Tenemos soluciones personalizadas.</p>
                 <button
-                    onClick={onOpenChat}
+                    onClick={() => onOpenChat()}
                     className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 bg-elite-dark text-white rounded-full hover:bg-slate-800 transition-all shadow-lg hover:shadow-xl text-sm sm:text-base"
                 >
                     <Phone size={18} /> Hablar con un Agente
