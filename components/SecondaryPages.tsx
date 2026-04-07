@@ -200,7 +200,7 @@ export const AboutPage: React.FC<PageProps> = ({ onBack }) => (
             <h2 className="font-serif text-3xl text-elite-dark mb-4">¿Listo para hablar con un experto?</h2>
             <p className="text-slate-500 mb-8 max-w-xl mx-auto">Visítanos en nuestra oficina o contáctanos directamente. Estamos aquí para ayudarte a encontrar la protección perfecta.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="tel:7868172907" className="flex items-center gap-2 px-8 py-3 bg-elite-dark text-white rounded-full hover:bg-slate-800 transition-all shadow-lg">
+                <a href="https://wa.me/17868172907" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-8 py-3 bg-elite-dark text-white rounded-full hover:bg-slate-800 transition-all shadow-lg">
                     <Phone size={18} /> (786) 817-2907
                 </a>
                 <a href="mailto:info@eliteinsurance.com" className="flex items-center gap-2 px-8 py-3 border border-elite-dark text-elite-dark rounded-full hover:bg-elite-dark hover:text-white transition-all">

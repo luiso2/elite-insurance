@@ -14,7 +14,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { FunnelCTA, HowItWorksSection } from './components/FunnelCTA';
 import { AboutPage, LegalPage, CareersPage, PressPage } from './components/SecondaryPages';
 import { QuoteChatModal } from './components/QuoteChat';
-import { ArrowDown, Menu, X, Phone, Users } from 'lucide-react';
+import { ArrowDown, Menu, X, Phone, Instagram } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
@@ -319,8 +319,8 @@ const Footer = () => {
                         Redefiniendo la protección con elegancia, tecnología y un toque humano. Tu futuro, asegurado con estilo.
                     </p>
                     <div className="flex gap-4">
-                        <a href="tel:7868172907" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-elite-primary hover:text-elite-dark transition-colors cursor-pointer" aria-label="Llamar"><Phone size={14} /></a>
-                        <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-elite-primary hover:text-elite-dark transition-colors cursor-pointer"><Users size={14} /></div>
+                        <a href="https://wa.me/17868172907" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-green-500 hover:text-white transition-colors cursor-pointer" aria-label="WhatsApp"><Phone size={14} /></a>
+                        <a href="https://www.instagram.com/eliteinsuranceconnection?igsh=MWlyN28zY21iamRmYg==" target="_blank" rel="noopener noreferrer" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-pink-500 hover:text-white transition-colors cursor-pointer" aria-label="Instagram"><Instagram size={14} /></a>
                     </div>
                 </div>
 

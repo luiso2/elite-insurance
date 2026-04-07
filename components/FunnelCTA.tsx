@@ -60,7 +60,7 @@ export const FunnelCTA = ({ onOpenChat, variant = 'dark' }: { onOpenChat: () => 
                             Cotizar Ahora <ArrowRight size={16} />
                         </button>
                         <a
-                            href="tel:7868172907"
+                            href="https://wa.me/17868172907" target="_blank" rel="noopener noreferrer"
                             className={`w-full sm:w-auto px-6 sm:px-8 py-3 rounded-full font-bold text-sm border transition-all flex items-center justify-center gap-2 ${s.btnAlt}`}
                         >
                             <Phone size={16} /> (786) 817-2907
