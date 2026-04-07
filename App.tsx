@@ -170,6 +170,18 @@ const LandingPage = () => {
                 </div>
 
                 <div className="relative z-10 container mx-auto px-6 text-center pb-16 md:pb-0 md:pt-20">
+                    {/* Dual Logos */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                        className="flex items-center justify-center gap-4 sm:gap-6 mb-8 md:mb-10"
+                    >
+                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-10 sm:h-12 md:h-14 w-auto" />
+                        <div className="w-px h-8 sm:h-10 bg-slate-300/50"></div>
+                        <img src="/assets/images/icg-logo.jpg" alt="Insurance Connection Group" className="h-8 sm:h-10 md:h-12 w-auto" />
+                    </motion.div>
+
                     <motion.div
                         initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
                         animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
