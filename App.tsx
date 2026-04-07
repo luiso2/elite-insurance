@@ -61,7 +61,7 @@ const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
                     <Link to="/" className="flex items-center gap-2 sm:gap-3 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-7 sm:h-9 md:h-11 w-auto transition-transform duration-500 group-hover:scale-105" />
                         <div className="w-px h-6 sm:h-8 bg-slate-300/50"></div>
-                        <img src="/assets/images/icg-logo.jpg" alt="Insurance Connection Group" className="h-6 sm:h-8 md:h-10 w-auto mix-blend-multiply transition-transform duration-500 group-hover:scale-105" />
+                        <img src="/assets/images/icg-logo.png" alt="Insurance Connection Group" className="h-6 sm:h-8 md:h-10 w-auto transition-transform duration-500 group-hover:scale-105" />
                     </Link>
 
                     <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-slate-600">
