@@ -115,14 +115,6 @@ const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
 };
 
 const LandingPage = () => {
-    const [scrolled, setScrolled] = useState(false);
-
-    useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50);
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
     const scrollToSection = (id: string) => (e: React.MouseEvent) => {
         e.preventDefault();
         const element = document.getElementById(id);
@@ -137,73 +129,43 @@ const LandingPage = () => {
     return (
         <>
             {/* Hero Section */}
-            <header className="relative h-screen flex items-center justify-center overflow-hidden">
+            <header className="relative h-screen flex items-end md:items-center justify-center overflow-hidden">
                 <div className="absolute inset-0 z-0">
                     <img
                         src="/assets/images/210A1819.jpg"
                         alt="Hero Background Mobile"
-                        className="block md:hidden w-full h-full object-cover object-center opacity-90"
+                        className="block md:hidden w-full h-full object-cover object-center"
                     />
                     <img
                         src="/assets/images/210A1752.jpg"
                         alt="Hero Background Desktop"
-                        className="hidden md:block w-full h-full object-cover object-center opacity-90"
+                        className="hidden md:block w-full h-full object-cover object-center"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/50 to-[#F5F5F7] mix-blend-overlay"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#F5F5F7] via-[#F5F5F7]/60 to-white/30 md:bg-gradient-to-b md:from-white/60 md:via-white/40 md:to-[#F5F5F7]"></div>
                 </div>
 
-                <div className="absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-white/20 via-transparent to-[#F5F5F7]" />
-
-                <div className="relative z-10 container mx-auto px-6 text-center pt-20">
+                <div className="relative z-10 container mx-auto px-6 text-center pb-16 md:pb-0 md:pt-20">
                     <motion.div
-                        className="md:block hidden"
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                     >
-                        <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-8 text-elite-dark drop-shadow-sm">
+                        <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-6 text-elite-dark">
                             Tranquilidad <br />
-                            <span className="italic font-normal text-slate-500 text-2xl sm:text-3xl md:text-5xl block mt-4 bg-clip-text text-transparent bg-gradient-to-r from-elite-primary to-amber-700 pb-2">
+                            <span className="italic font-normal text-2xl sm:text-3xl md:text-5xl block mt-3 bg-clip-text text-transparent bg-gradient-to-r from-elite-primary to-emerald-500 pb-2">
                                 en estado líquido.
                             </span>
                         </h1>
                     </motion.div>
 
-                    <motion.div
-                        className="md:hidden block"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: scrolled ? 1 : 0 }}
-                        transition={{ duration: 0.5 }}
-                    >
-                        <h1 className="font-serif text-4xl sm:text-5xl font-medium leading-tight mb-8 text-elite-dark drop-shadow-sm">
-                            Tranquilidad <br />
-                            <span className="italic font-normal text-2xl sm:text-3xl block mt-4 bg-clip-text text-transparent bg-gradient-to-r from-elite-primary to-amber-700 pb-2">
-                                en estado líquido.
-                            </span>
-                        </h1>
-                    </motion.div>
-
-                    <motion.div
-                        className="md:block hidden"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
+                        className="max-w-2xl mx-auto text-base md:text-xl text-slate-600 font-light leading-relaxed mb-10 glass-panel p-5 md:p-6 rounded-xl border-none"
                     >
-                        <p className="max-w-2xl mx-auto text-lg md:text-xl text-slate-600 font-light leading-relaxed mb-12 glass-panel p-6 rounded-xl border-none">
-                            Elite Insurance redefine la seguridad con una experiencia fluida, transparente y diseñada para adaptarse a tu vida, no al revés.
-                        </p>
-                    </motion.div>
-
-                    <motion.div
-                        className="md:hidden block"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: scrolled ? 1 : 0 }}
-                        transition={{ duration: 0.5, delay: 0.1 }}
-                    >
-                        <p className="max-w-2xl mx-auto text-lg text-slate-600 font-light leading-relaxed mb-12 glass-panel p-6 rounded-xl border-none">
-                            Elite Insurance redefine la seguridad con una experiencia fluida, transparente y diseñada para adaptarse a tu vida, no al revés.
-                        </p>
-                    </motion.div>
+                        Elite Insurance redefine la seguridad con una experiencia fluida, transparente y diseñada para adaptarse a tu vida, no al revés.
+                    </motion.p>
 
                     <motion.div
                         initial={{ opacity: 0 }}

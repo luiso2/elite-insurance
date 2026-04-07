@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Bot, User, ChevronRight, Shield, Car, Home, Heart, Briefcase, Globe, Anchor } from 'lucide-react';
+import { X, Send, Bot, User, Shield, Car, Home, Heart, Briefcase, Globe, CheckCircle, Sparkles, Phone, Mail, UserCircle } from 'lucide-react';
 
 interface Message {
     id: string;
@@ -14,463 +14,423 @@ interface QuoteChatModalProps {
     onClose: () => void;
 }
 
-interface LeadData {
-    type?: string;
-    details?: any;
-    contact?: {
-        name?: string;
-        phone?: string;
-        email?: string;
-        address?: string;
-    };
-    notes?: string;
-}
+const insuranceTypes = [
+    { id: 'auto', icon: Car, label: 'Auto', color: 'from-blue-500 to-blue-600' },
+    { id: 'hogar', icon: Home, label: 'Hogar', color: 'from-amber-500 to-amber-600' },
+    { id: 'vida', icon: Heart, label: 'Vida', color: 'from-rose-500 to-rose-600' },
+    { id: 'salud', icon: Shield, label: 'Salud', color: 'from-cyan-500 to-cyan-600' },
+    { id: 'comercial', icon: Briefcase, label: 'Comercial', color: 'from-purple-500 to-purple-600' },
+    { id: 'otro', icon: Globe, label: 'Otro', color: 'from-slate-500 to-slate-600' },
+];
+
+const steps = ['tipo', 'nombre', 'contacto', 'mensaje', 'enviado'] as const;
+type Step = typeof steps[number];
 
 export const QuoteChatModal: React.FC<QuoteChatModalProps> = ({ isOpen, onClose }) => {
     const [messages, setMessages] = useState<Message[]>([]);
-    const [input, setInput] = useState('');
     const [typing, setTyping] = useState(false);
+    const [currentStep, setCurrentStep] = useState<Step>('tipo');
+    const [leadData, setLeadData] = useState({ name: '', email: '', phone: '', insuranceType: '', message: '' });
+    const [submitting, setSubmitting] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
-    const [leadData, setLeadData] = useState<LeadData>({ details: {} });
-    const [_step, _setStep] = useState<string>('init');
 
-    // Initial Greeting
     useEffect(() => {
         if (isOpen && messages.length === 0) {
             setTyping(true);
             setTimeout(() => {
-                addMessage('ai', 'Hola, soy Elite AI. Estoy aquí para diseñar tu protección ideal. Para empezar, ¿qué tipo de cobertura estás buscando hoy?',
-                    <InsuranceTypeSelector onSelect={handleTypeSelect} />
+                addAiMessage(
+                    '¡Hola! Soy el asistente de Elite Insurance. Estoy aquí para ayudarte a encontrar la protección perfecta.',
                 );
-                setTyping(false);
-            }, 1000);
+                setTimeout(() => {
+                    addAiMessage(
+                        '¿Qué tipo de seguro te interesa?',
+                        <InsuranceSelector onSelect={handleTypeSelect} />
+                    );
+                    setTyping(false);
+                }, 800);
+            }, 600);
         }
     }, [isOpen]);
 
-    // Auto-scroll
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages, typing]);
 
-    const addMessage = (sender: 'ai' | 'user', text: string, widget?: React.ReactNode) => {
-        setMessages(prev => [...prev, { id: Date.now().toString(), sender, text, widget }]);
+    const addAiMessage = (text: string, widget?: React.ReactNode) => {
+        setMessages(prev => [...prev, { id: Date.now().toString() + Math.random(), sender: 'ai', text, widget }]);
+    };
+
+    const addUserMessage = (text: string) => {
+        setMessages(prev => [...prev, { id: Date.now().toString() + Math.random(), sender: 'user', text }]);
     };
 
     const handleTypeSelect = (type: string) => {
-        setLeadData(prev => ({ ...prev, type }));
-        addMessage('user', type);
-        setTyping(true);
-        setTimeout(() => triggerNextStep(type, 'details_1'), 1000);
-    };
-
-    const triggerNextStep = (type: string, nextStep: string) => {
-        let responseText = '';
-        let nextWidget = null;
-
-        switch (type) {
-            case 'Auto':
-                if (nextStep === 'details_1') {
-                    responseText = 'Excelente elección. Para optimizar tu cotización, necesito saber el modelo y año de tu vehículo.';
-                    nextWidget = <InputWidget placeholder="Ej: Toyota Corolla 2024" btnText="Confirmar Vehículo" onConfirm={(val) => handleDataInput('vehicle', val, type, 'details_2')} />;
-                } else if (nextStep === 'details_2') {
-                    responseText = 'Entendido. ¿Cuál es la edad del conductor principal?';
-                    nextWidget = <InputWidget placeholder="Ej: 35" btnText="Confirmar Edad" onConfirm={(val) => handleDataInput('age', val, type, 'contact_name')} />;
-                }
-                break;
-            case 'Hogar':
-                if (nextStep === 'details_1') {
-                    responseText = 'Tu hogar es tu santuario. ¿En qué código postal se encuentra la propiedad?';
-                    nextWidget = <InputWidget placeholder="Ej: 33139" btnText="Verificar Zona" onConfirm={(val) => handleDataInput('zip', val, type, 'details_2')} />;
-                } else if (nextStep === 'details_2') {
-                    responseText = 'Perfecto. ¿Cuál es el valor estimado de la propiedad?';
-                    nextWidget = <RangeSlider min={100000} max={2000000} step={50000} format={(v: number) => `$${v.toLocaleString()}`} onConfirm={(val: number) => handleDataInput('value', val, type, 'contact_name')} />;
-                }
-                break;
-            case 'Vida':
-                if (nextStep === 'details_1') {
-                    responseText = 'Cuidar de los tuyos es prioridad. ¿Cuál es el monto de cobertura que buscas?';
-                    nextWidget = <RangeSlider min={50000} max={1000000} step={10000} format={(v: number) => `$${v.toLocaleString()}`} onConfirm={(val: number) => handleDataInput('coverage', val, type, 'details_2')} />;
-                } else if (nextStep === 'details_2') {
-                    responseText = 'Bien. ¿Fumas o utilizas productos de nicotina?';
-                    nextWidget = <YesNoWidget onSelect={(val) => handleDataInput('smoker', val, type, 'contact_name')} />;
-                }
-                break;
-            case 'Salud':
-                if (nextStep === 'details_1') {
-                    responseText = 'Tu salud es lo primero. ¿Cuál es tu edad?';
-                    nextWidget = <InputWidget placeholder="Ej: 30" btnText="Confirmar Edad" onConfirm={(val) => handleDataInput('age', val, type, 'details_2')} />;
-                } else if (nextStep === 'details_2') {
-                    responseText = '¿Tienes alguna condición médica preexistente importante?';
-                    nextWidget = <YesNoWidget onSelect={(val) => handleDataInput('preexisting', val, type, 'contact_name')} />;
-                }
-                break;
-            case 'Commercial':
-            case 'Worker Comp':
-                if (nextStep === 'details_1') {
-                    responseText = 'Para proteger tu negocio, indícame el nombre de la empresa e industria.';
-                    nextWidget = <InputWidget placeholder="Ej: Tech Solutions - Software" btnText="Continuar" onConfirm={(val) => handleDataInput('business_info', val, type, 'details_2')} />;
-                } else if (nextStep === 'details_2') {
-                    responseText = '¿Cuántos empleados a tiempo completo tienes actualmente?';
-                    nextWidget = <InputWidget placeholder="Ej: 10" btnText="Confirmar Empleados" onConfirm={(val) => handleDataInput('employees', val, type, 'contact_name')} />;
-                }
-                break;
-            case 'Boat':
-                if (nextStep === 'details_1') {
-                    responseText = 'Naveguemos seguros. ¿Cuál es el tipo de embarcación y su eslora (pies)?';
-                    nextWidget = <InputWidget placeholder="Ej: Yate, 45 pies" btnText="Continuar" onConfirm={(val) => handleDataInput('boat_info', val, type, 'details_2')} />;
-                } else if (nextStep === 'details_2') {
-                    responseText = '¿En qué año fue construida la embarcación?';
-                    nextWidget = <InputWidget placeholder="Ej: 2020" btnText="Confirmar Año" onConfirm={(val) => handleDataInput('year', val, type, 'contact_name')} />;
-                }
-                break;
-            case 'Travel':
-                if (nextStep === 'details_1') {
-                    responseText = 'Explora el mundo sin preocupaciones. ¿A dónde viajas y por cuántos días?';
-                    nextWidget = <InputWidget placeholder="Ej: Europa, 15 días" btnText="Continuar" onConfirm={(val) => handleDataInput('trip_info', val, type, 'details_2')} />;
-                } else if (nextStep === 'details_2') {
-                    responseText = '¿Cuántos viajeros necesitan cobertura?';
-                    nextWidget = <InputWidget placeholder="Ej: 2" btnText="Confirmar Viajeros" onConfirm={(val) => handleDataInput('travelers', val, type, 'contact_name')} />;
-                }
-                break;
-            default:
-                responseText = 'Cuéntame un poco más sobre lo que necesitas.';
-                break;
-        }
-
-        // Contact Info Flow
-        if (nextStep === 'contact_name') {
-            responseText = 'Excelente. Para continuar con tu perfil, ¿cuál es tu nombre completo?';
-            nextWidget = <InputWidget placeholder="Ej: Juan Pérez" btnText="Siguiente" onConfirm={(val) => handleDataInput('contact.name', val, type, 'contact_phone')} />;
-        }
-        else if (nextStep === 'contact_phone') {
-            responseText = 'Un gusto. ¿A qué número de teléfono podemos contactarte?';
-            nextWidget = <InputWidget placeholder="Ej: (305) 555-0123" btnText="Siguiente" onConfirm={(val) => handleDataInput('contact.phone', val, type, 'contact_email')} />;
-        }
-        else if (nextStep === 'contact_email') {
-            responseText = 'Por último, ¿cuál es tu correo electrónico para enviarte los detalles?';
-            nextWidget = <InputWidget placeholder="Ej: juan@ejemplo.com" btnText="Finalizar" onConfirm={(val) => handleDataInput('contact.email', val, type, 'finish')} />;
-        }
-
-        if (nextStep === 'finish') {
-            generateQuote(type);
-            return;
-        }
-
-        addMessage('ai', responseText, nextWidget);
-        setTyping(false);
-    };
-
-    const handleDataInput = (key: string, value: any, type: string, nextStep: string) => {
-        addMessage('user', value.toString());
-
-        setLeadData(prev => {
-            const newData = { ...prev };
-            if (key.startsWith('contact.')) {
-                const contactKey = key.split('.')[1];
-                newData.contact = { ...newData.contact, [contactKey]: value };
-            } else {
-                newData.details = { ...newData.details, [key]: value };
-            }
-            return newData;
-        });
-
-        setTyping(true);
-        setTimeout(() => triggerNextStep(type, nextStep), 1000);
-    };
-
-    const generateQuote = (type: string) => {
-        // Simulate logging/saving lead logic
-        console.log("LEAD GENERATED:", leadData);
-        // In a real app, send `leadData` to backend here.
-
+        setLeadData(prev => ({ ...prev, insuranceType: type }));
+        addUserMessage(`Seguro de ${type}`);
+        setCurrentStep('nombre');
         setTyping(true);
         setTimeout(() => {
-            addMessage('ai', 'Perfecto. Analizando millones de puntos de datos en tiempo real...',
-                <div className="p-6 bg-[#6ee7b7]/10 border border-[#6ee7b7]/30 rounded-2xl flex items-center gap-4 text-[#6ee7b7] backdrop-blur-md shadow-[0_0_15px_rgba(110,231,183,0.1)]">
-                    <Shield size={24} className="animate-pulse" />
-                    <span className="font-light tracking-wide">Análisis de riesgo completado. Generando oferta...</span>
-                </div>
+            addAiMessage(
+                `Excelente elección. Para preparar tu cotización personalizada, necesito algunos datos. ¿Cuál es tu nombre completo?`,
+                <NameInput onSubmit={handleNameSubmit} />
             );
             setTyping(false);
-
-            setTimeout(() => {
-                setTyping(true);
-                setTimeout(() => {
-                    addMessage('ai', `He generado opciones exclusivas para tu solicitud de ${type}. Aquí está la más recomendada:`, <QuoteResultCard type={type} />);
-                    setTyping(false);
-                }, 1500);
-            }, 2000);
-
-        }, 1000);
+        }, 800);
     };
 
-
-    const handleSend = () => {
-        if (!input.trim()) return;
-        addMessage('user', input);
-        setInput('');
+    const handleNameSubmit = (name: string) => {
+        setLeadData(prev => ({ ...prev, name }));
+        addUserMessage(name);
+        setCurrentStep('contacto');
         setTyping(true);
         setTimeout(() => {
-            addMessage('ai', 'Entendido. Estoy procesando esa información.', null);
+            addAiMessage(
+                `Mucho gusto, ${name.split(' ')[0]}. Ahora necesito tu información de contacto para enviarte la cotización.`,
+                <ContactInput onSubmit={handleContactSubmit} />
+            );
             setTyping(false);
-        }, 1000);
+        }, 800);
     };
 
-    if (!isOpen) return null;
+    const handleContactSubmit = (email: string, phone: string) => {
+        setLeadData(prev => ({ ...prev, email, phone }));
+        addUserMessage(`${email} • ${phone}`);
+        setCurrentStep('mensaje');
+        setTyping(true);
+        setTimeout(() => {
+            addAiMessage(
+                '¿Hay algo específico que debamos saber? Puedes describir tu situación o simplemente enviar tu solicitud.',
+                <MessageInput onSubmit={handleMessageSubmit} />
+            );
+            setTyping(false);
+        }, 600);
+    };
+
+    const handleMessageSubmit = async (message: string) => {
+        const finalData = { ...leadData, message };
+        setLeadData(finalData);
+        if (message) addUserMessage(message);
+        setCurrentStep('enviado');
+        setSubmitting(true);
+
+        try {
+            const res = await fetch('/api/leads', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(finalData),
+            });
+
+            if (res.ok) {
+                setTyping(true);
+                setTimeout(() => {
+                    addAiMessage(
+                        `¡Perfecto, ${finalData.name.split(' ')[0]}! Tu solicitud de seguro de ${finalData.insuranceType} ha sido registrada exitosamente. Uno de nuestros agentes te contactará en las próximas horas al ${finalData.phone}. ¡Gracias por confiar en Elite Insurance!`,
+                        <SuccessCard />
+                    );
+                    setTyping(false);
+                    setSubmitting(false);
+                }, 1000);
+            } else {
+                throw new Error('Failed');
+            }
+        } catch {
+            setTyping(true);
+            setTimeout(() => {
+                addAiMessage(
+                    `Gracias, ${finalData.name.split(' ')[0]}. Hemos recibido tu información. Te contactaremos pronto al ${finalData.phone}. Si necesitas atención inmediata, llama al (305) 733-4047.`
+                );
+                setTyping(false);
+                setSubmitting(false);
+            }, 800);
+        }
+    };
+
+    const handleReset = () => {
+        setMessages([]);
+        setCurrentStep('tipo');
+        setLeadData({ name: '', email: '', phone: '', insuranceType: '', message: '' });
+        setSubmitting(false);
+        onClose();
+    };
+
+    const stepIndex = steps.indexOf(currentStep);
+    const progress = Math.min(((stepIndex) / (steps.length - 1)) * 100, 100);
 
     return (
         <AnimatePresence>
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[100] bg-black/30 backdrop-blur-xl"
-            >
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    className="w-full h-full flex flex-col bg-transparent relative overflow-hidden"
-                >
-                    {/* Background decorations */}
-                    <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-elite-primary/20 rounded-full blur-[120px] pointer-events-none animate-pulse"></div>
-                    {/* Lighter Green Background Blob */}
-                    <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#6ee7b7]/20 rounded-full blur-[120px] pointer-events-none"></div>
-
-                    {/* Header */}
-                    <div className="flex items-center justify-between p-6 md:p-8 border-b border-white/10 bg-black/60 backdrop-blur-xl z-10">
-                        <div className="flex items-center gap-6">
-                            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-elite-primary to-amber-600 flex items-center justify-center shadow-[0_0_20px_rgba(212,175,55,0.3)]">
-                                <Bot size={24} className="text-white" />
-                            </div>
-                            <div>
-                                <h3 className="text-white font-serif font-bold text-2xl tracking-wide">Elite AI</h3>
-                                <div className="flex items-center gap-2">
-                                    <span className="w-2.5 h-2.5 bg-[#6ee7b7] rounded-full animate-pulse shadow-[0_0_15px_rgba(110,231,183,1)]"></span>
-                                    <span className="text-xs text-[#6ee7b7] uppercase tracking-[0.2em] font-bold drop-shadow-[0_0_5px_rgba(110,231,183,0.8)]">En línea</span>
+            {isOpen && (
+                <>
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={handleReset}
+                        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+                    />
+                    <motion.div
+                        initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 40, scale: 0.95 }}
+                        transition={{ type: "spring", stiffness: 350, damping: 30 }}
+                        className="fixed bottom-4 right-4 left-4 md:left-auto md:w-[440px] md:bottom-6 md:right-6 z-50 max-h-[85vh] flex flex-col rounded-3xl overflow-hidden shadow-2xl border border-white/20"
+                    >
+                        {/* Header */}
+                        <div className="bg-gradient-to-r from-elite-dark to-emerald-900 px-6 py-5 relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-elite-primary/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                            <div className="flex items-center justify-between relative z-10">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-full bg-elite-primary/30 flex items-center justify-center backdrop-blur-sm border border-white/10">
+                                        <Sparkles size={20} className="text-elite-accent" />
+                                    </div>
+                                    <div>
+                                        <h3 className="text-white font-bold text-sm">Elite Insurance</h3>
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                                            <span className="text-[10px] text-slate-300">Cotización en línea</span>
+                                        </div>
+                                    </div>
                                 </div>
+                                <button onClick={handleReset} className="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-full transition-all" aria-label="Cerrar chat">
+                                    <X size={20} />
+                                </button>
+                            </div>
+                            {/* Progress bar */}
+                            <div className="mt-4 h-1 bg-white/10 rounded-full overflow-hidden">
+                                <motion.div
+                                    className="h-full bg-gradient-to-r from-elite-accent to-green-300 rounded-full"
+                                    initial={{ width: 0 }}
+                                    animate={{ width: `${progress}%` }}
+                                    transition={{ duration: 0.5, ease: "easeOut" }}
+                                />
+                            </div>
+                            <div className="flex justify-between mt-2">
+                                {['Tipo', 'Nombre', 'Contacto', 'Detalles', 'Listo'].map((label, i) => (
+                                    <span key={label} className={`text-[9px] uppercase tracking-wider font-bold transition-colors ${i <= stepIndex ? 'text-elite-accent' : 'text-white/20'}`}>
+                                        {label}
+                                    </span>
+                                ))}
                             </div>
                         </div>
-                        <button onClick={onClose} className="p-3 text-white/50 hover:text-white transition-all rounded-full hover:bg-white/10 hover:rotate-90 duration-300">
-                            <X size={28} />
-                        </button>
-                    </div>
 
-                    {/* Chat Area */}
-                    <div className="flex-1 overflow-y-auto overflow-x-hidden p-6 md:p-12 space-y-8 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent z-10">
-                        <div className="max-w-4xl mx-auto space-y-8 pb-10">
-                            {messages.map(msg => (
+                        {/* Messages */}
+                        <div className="flex-1 overflow-y-auto bg-[#F8FAFB] p-4 space-y-4 min-h-[300px] max-h-[50vh]">
+                            {messages.map((msg) => (
                                 <motion.div
-                                    initial={{ opacity: 0, y: 20, rotateX: 10 }}
-                                    whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                                    viewport={{ once: true }}
                                     key={msg.id}
-                                    className={`flex gap-6 ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.3 }}
+                                    className={`flex gap-2.5 ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}
                                 >
-                                    <div className={`w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center shadow-lg ${msg.sender === 'ai' ? 'bg-white/10 text-elite-primary border border-white/20' : 'bg-gradient-to-br from-elite-primary to-amber-500 text-elite-dark'}`}>
-                                        {msg.sender === 'ai' ? <Bot size={20} /> : <User size={20} />}
+                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${msg.sender === 'ai' ? 'bg-elite-primary text-white' : 'bg-slate-200 text-slate-600'}`}>
+                                        {msg.sender === 'ai' ? <Bot size={16} /> : <User size={16} />}
                                     </div>
-                                    <div className={`flex flex-col gap-4 max-w-[85%] ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
-                                        <div className={`p-6 rounded-2xl text-base leading-relaxed backdrop-blur-md shadow-2xl ${msg.sender === 'ai'
-                                            ? 'bg-black/60 text-slate-100 border border-white/10 rounded-tl-none shadow-[4px_4px_24px_0_rgba(0,0,0,0.25)]'
-                                            : 'bg-white/10 text-white font-medium rounded-tr-none border border-white/20 shadow-[4px_4px_24px_0_rgba(212,175,55,0.1)]'
+                                    <div className={`max-w-[85%] ${msg.sender === 'user' ? 'text-right' : ''}`}>
+                                        <div className={`inline-block px-4 py-3 rounded-2xl text-sm leading-relaxed ${msg.sender === 'ai'
+                                            ? 'bg-white text-slate-700 shadow-sm border border-slate-100 rounded-tl-md'
+                                            : 'bg-elite-primary text-white rounded-tr-md'
                                             }`}>
                                             {msg.text}
                                         </div>
-                                        {
-                                            msg.widget && (
-                                                <motion.div
-                                                    initial={{ opacity: 0, scale: 0.9, rotateX: 20 }}
-                                                    animate={{
-                                                        opacity: 1,
-                                                        scale: 1,
-                                                        rotateX: 0,
-                                                        y: [0, -8, 0]
-                                                    }}
-                                                    transition={{
-                                                        duration: 0.5, // Entry duration
-                                                        y: {
-                                                            repeat: Infinity,
-                                                            duration: 3,
-                                                            ease: "easeInOut"
-                                                        }
-                                                    }}
-                                                    className="w-full mt-4 perspective-1000"
-                                                >
-                                                    {msg.widget}
-                                                </motion.div>
-                                            )
-                                        }
+                                        {msg.widget && (
+                                            <div className="mt-3">
+                                                {msg.widget}
+                                            </div>
+                                        )}
                                     </div>
                                 </motion.div>
                             ))}
+
                             {typing && (
-                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-6">
-                                    <div className="w-10 h-10 rounded-full bg-white/10 text-elite-primary border border-white/20 flex-shrink-0 flex items-center justify-center">
-                                        <Bot size={20} />
+                                <motion.div
+                                    initial={{ opacity: 0 }}
+                                    animate={{ opacity: 1 }}
+                                    className="flex gap-2.5"
+                                >
+                                    <div className="w-8 h-8 rounded-full bg-elite-primary text-white flex items-center justify-center">
+                                        <Bot size={16} />
                                     </div>
-                                    <div className="bg-black/50 p-6 rounded-2xl rounded-tl-none border border-white/10 flex gap-2 items-center backdrop-blur-md">
-                                        <span className="w-2.5 h-2.5 bg-elite-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0s' }}></span>
-                                        <span className="w-2.5 h-2.5 bg-elite-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></span>
-                                        <span className="w-2.5 h-2.5 bg-elite-primary/60 rounded-full animate-bounce" style={{ animationDelay: '0.4s' }}></span>
+                                    <div className="bg-white px-4 py-3 rounded-2xl rounded-tl-md shadow-sm border border-slate-100">
+                                        <div className="flex gap-1.5">
+                                            <span className="w-2 h-2 bg-slate-300 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                                            <span className="w-2 h-2 bg-slate-300 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                                            <span className="w-2 h-2 bg-slate-300 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                                        </div>
                                     </div>
                                 </motion.div>
                             )}
                             <div ref={messagesEndRef} />
                         </div>
-                    </div>
 
-                    {/* Input */}
-                    <div className="p-6 md:p-8 border-t border-white/10 bg-black/60 backdrop-blur-xl z-20">
-                        <div className="max-w-4xl mx-auto flex gap-4 relative">
-                            <div className="relative flex-1 group">
-                                <input
-                                    type="text"
-                                    value={input}
-                                    onChange={(e) => setInput(e.target.value)}
-                                    onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                                    placeholder="Escribe tu mensaje..."
-                                    className="w-full pl-8 pr-16 py-5 rounded-2xl bg-black/50 border border-white/10 text-white placeholder:text-slate-400 focus:outline-none focus:border-elite-primary/50 focus:bg-black/60 transition-all shadow-inner text-lg"
-                                />
-                                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-elite-primary/20 to-transparent opacity-0 group-focus-within:opacity-100 pointer-events-none transition-opacity duration-500 -z-10 blur-xl"></div>
-                            </div>
-                            <button
-                                onClick={handleSend}
-                                className="px-8 py-4 bg-gradient-to-r from-elite-primary to-amber-500 text-elite-dark font-bold rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)] flex items-center gap-2"
-                            >
-                                <span className="hidden md:inline">Enviar</span>
-                                <Send size={20} />
-                            </button>
+                        {/* Footer */}
+                        <div className="bg-white px-4 py-3 border-t border-slate-100 text-center">
+                            <p className="text-[10px] text-slate-400">
+                                {submitting ? 'Enviando tu información...' : 'Protegido por Elite Insurance • (305) 733-4047'}
+                            </p>
                         </div>
-                    </div>
-                </motion.div>
-            </motion.div >
-        </AnimatePresence >
+                    </motion.div>
+                </>
+            )}
+        </AnimatePresence>
     );
 };
 
-// --- WIDGETS ---
+// ─── WIDGET COMPONENTS ────────────────────────
 
-const InsuranceTypeSelector = ({ onSelect }: { onSelect: (t: string) => void }) => {
-    const options = [
-        { icon: <Car size={24} />, label: "Auto", desc: "Cobertura total" },
-        { icon: <Home size={24} />, label: "Hogar", desc: "Protección integral" },
-        { icon: <Briefcase size={24} />, label: "Commercial", desc: "Negocios seguros" },
-        { icon: <Shield size={24} />, label: "Worker Comp", desc: "Protección laboral" },
-        { icon: <Heart size={24} />, label: "Salud", desc: "Bienestar premium" },
-        { icon: <Shield size={24} />, label: "Vida", desc: "Seguridad familiar" }, // Using Shield for Life as requested/implied
-        { icon: <Anchor size={24} />, label: "Boat", desc: "Navegación segura" },
-        { icon: <Globe size={24} />, label: "Travel", desc: "Viaja tranquilo" },
-    ];
-
-    return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full perspective-500 max-h-[60vh] overflow-y-auto pr-2">
-            {options.map((opt, i) => (
-                <button
-                    key={opt.label}
-                    onClick={() => onSelect(opt.label)}
-                    className="group relative p-6 rounded-2xl bg-black/50 border border-white/10 hover:border-elite-primary/50 text-left flex flex-col gap-3 transition-all duration-300 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)] backdrop-blur-xl overflow-hidden"
-                >
-                    <div className="absolute inset-0 bg-gradient-to-br from-elite-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                    {/* Animate if Life (Escudo de vida) */}
-                    <div className={`bg-white/10 w-12 h-12 rounded-full flex items-center justify-center text-elite-primary group-hover:scale-110 transition-transform duration-300 group-hover:bg-elite-primary group-hover:text-elite-dark shadow-inner ${opt.label === 'Vida' ? 'animate-pulse' : ''}`}>
-                        {opt.icon}
-                    </div>
-                    <div>
-                        <div className="font-serif font-bold text-xl text-white mb-1">{opt.label}</div>
-                        <div className="text-xs text-slate-400 uppercase tracking-wider group-hover:text-elite-primary/80 transition-colors">{opt.desc}</div>
-                    </div>
-                </button>
-            ))}
-        </div>
-    );
-};
-
-const InputWidget = ({ placeholder, btnText, onConfirm }: { placeholder: string, btnText: string, onConfirm: (val: string) => void }) => {
-    const [val, setVal] = useState('');
-    return (
-        <div className="space-y-4 w-full perspective-500 text-left">
-            <input
-                type="text"
-                placeholder={placeholder}
-                value={val}
-                onChange={(e) => setVal(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && val && onConfirm(val)}
-                className="w-full p-6 bg-black/50 border border-white/20 rounded-2xl text-white outline-none focus:border-elite-primary/70 transition-all backdrop-blur-xl shadow-[0_8px_32px_0_rgba(31,38,135,0.37)] hover:bg-black/60"
-            />
-            <button
-                onClick={() => val && onConfirm(val)}
-                className="w-full py-4 bg-gradient-to-r from-elite-primary to-amber-400 text-elite-dark font-bold rounded-2xl hover:scale-[1.02] transition-transform shadow-lg shadow-elite-primary/20"
+const InsuranceSelector = ({ onSelect }: { onSelect: (type: string) => void }) => (
+    <div className="grid grid-cols-3 gap-2">
+        {insuranceTypes.map((type) => (
+            <motion.button
+                key={type.id}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => onSelect(type.label)}
+                className="flex flex-col items-center gap-2 p-3 bg-white rounded-xl border border-slate-100 hover:border-elite-primary/30 hover:shadow-md transition-all group"
             >
-                {btnText}
-            </button>
-        </div>
-    );
-};
-
-const YesNoWidget = ({ onSelect }: { onSelect: (val: string) => void }) => (
-    <div className="flex gap-4 w-full">
-        <button onClick={() => onSelect("Sí")} className="flex-1 py-4 bg-white/10 border border-white/20 hover:bg-elite-primary hover:text-elite-dark text-white font-bold rounded-2xl transition-all">Sí</button>
-        <button onClick={() => onSelect("No")} className="flex-1 py-4 bg-white/10 border border-white/20 hover:bg-elite-primary hover:text-elite-dark text-white font-bold rounded-2xl transition-all">No</button>
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${type.color} flex items-center justify-center text-white shadow-sm group-hover:shadow-md transition-shadow`}>
+                    <type.icon size={20} />
+                </div>
+                <span className="text-xs font-bold text-slate-600 group-hover:text-elite-dark">{type.label}</span>
+            </motion.button>
+        ))}
     </div>
 );
 
-const RangeSlider = ({ min, max, step, format, onConfirm }: any) => {
-    const [val, setVal] = useState((min + max) / 2);
+const NameInput = ({ onSubmit }: { onSubmit: (name: string) => void }) => {
+    const [value, setValue] = useState('');
+    const inputRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => { inputRef.current?.focus(); }, []);
+
+    const handleSubmit = () => {
+        if (value.trim().length >= 2) onSubmit(value.trim());
+    };
+
     return (
-        <div className="p-8 bg-black/50 border border-white/10 rounded-3xl w-full backdrop-blur-xl shadow-2xl relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-elite-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:bg-elite-primary/20 transition-colors duration-500"></div>
-
-            <div className="text-center mb-8 relative z-10">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-[0.2em] mb-2">Monto Estimado</div>
-                <div className="text-4xl md:text-5xl font-serif text-white drop-shadow-lg">{format(val)}</div>
+        <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+            <div className="flex items-center gap-3 p-3">
+                <div className="w-9 h-9 rounded-lg bg-elite-primary/10 flex items-center justify-center shrink-0">
+                    <UserCircle size={18} className="text-elite-primary" />
+                </div>
+                <input
+                    ref={inputRef}
+                    type="text"
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+                    placeholder="Tu nombre completo"
+                    className="flex-1 text-sm bg-transparent outline-none text-slate-700 placeholder:text-slate-300"
+                />
+                <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={handleSubmit}
+                    disabled={value.trim().length < 2}
+                    className="w-9 h-9 rounded-lg bg-elite-primary text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-opacity"
+                >
+                    <Send size={16} />
+                </motion.button>
             </div>
-
-            <input
-                type="range"
-                min={min}
-                max={max}
-                step={step}
-                value={val}
-                onChange={(e) => setVal(Number(e.target.value))}
-                className="w-full h-3 bg-white/10 rounded-full appearance-none cursor-pointer mb-8 accent-elite-primary hover:accent-amber-400 transition-all"
-            />
-
-            <button onClick={() => onConfirm(val)} className="w-full py-4 bg-gradient-to-r from-elite-primary to-amber-500 text-elite-dark font-bold text-lg rounded-2xl hover:scale-[1.02] transition-transform shadow-[0_0_20px_rgba(212,175,55,0.3)] flex items-center justify-center gap-2 relative z-10">
-                <span>Confirmar Monto</span>
-                <ChevronRight size={20} />
-            </button>
         </div>
     );
 };
 
-const QuoteResultCard = ({ type }: { type?: string }) => (
-    <div className="relative group perspective-1000">
-        <div className="absolute inset-0 bg-gradient-to-r from-elite-primary to-amber-600 rounded-3xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-        <div className="relative bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden backdrop-blur-xl shadow-2xl transform transition-transform duration-500 group-hover:rotate-x-2">
-            <div className="p-8 border-b border-white/10 bg-white/5">
-                <div className="flex justify-between items-start mb-4">
-                    <span className="px-3 py-1 bg-elite-primary/20 text-elite-primary text-[10px] font-bold uppercase tracking-widest rounded-full border border-elite-primary/20 shadow-[0_0_10px_rgba(212,175,55,0.2)]">Recomendado</span>
-                    <Shield size={24} className="text-elite-primary opacity-50" />
+const ContactInput = ({ onSubmit }: { onSubmit: (email: string, phone: string) => void }) => {
+    const [email, setEmail] = useState('');
+    const [phone, setPhone] = useState('');
+    const emailRef = useRef<HTMLInputElement>(null);
+
+    useEffect(() => { emailRef.current?.focus(); }, []);
+
+    const isValid = email.includes('@') && email.includes('.') && phone.replace(/\D/g, '').length >= 10;
+
+    const handleSubmit = () => {
+        if (isValid) onSubmit(email.trim(), phone.trim());
+    };
+
+    return (
+        <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+            <div className="flex items-center gap-3 p-3 border-b border-slate-50">
+                <div className="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center shrink-0">
+                    <Mail size={16} className="text-blue-500" />
                 </div>
-                <h4 className="font-serif text-3xl text-white mb-2">Elite {type === 'Salud' || type === 'Vida' ? 'Platinum' : 'Gold'} Protection</h4>
-                <p className="text-slate-400 text-sm font-light leading-relaxed">Cobertura premium integral con deducible cero y asistencia global prioritaria.</p>
+                <input
+                    ref={emailRef}
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="tu@email.com"
+                    className="flex-1 text-sm bg-transparent outline-none text-slate-700 placeholder:text-slate-300"
+                />
             </div>
-            <div className="p-8 bg-black/40 space-y-8">
-                <div className="flex justify-between items-end">
-                    <div>
-                        <p className="text-slate-400 text-xs uppercase tracking-widest mb-1">Prima Mensual</p>
-                        <div className="flex items-baseline gap-1">
-                            <span className="text-5xl font-serif text-white">${type === 'Auto' ? '145' : type === 'Commercial' ? '450' : '210'}</span>
-                            <span className="text-xl text-slate-500 font-light">.00</span>
-                        </div>
-                    </div>
+            <div className="flex items-center gap-3 p-3">
+                <div className="w-9 h-9 rounded-lg bg-green-50 flex items-center justify-center shrink-0">
+                    <Phone size={16} className="text-green-500" />
                 </div>
-                <button className="w-full py-5 bg-gradient-to-r from-elite-primary to-amber-500 text-elite-dark font-bold text-lg rounded-2xl hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_30px_rgba(212,175,55,0.4)] relative overflow-hidden group/btn">
-                    <span className="relative z-10">Activar Póliza Ahora</span>
-                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300"></div>
+                <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
+                    placeholder="(305) 000-0000"
+                    className="flex-1 text-sm bg-transparent outline-none text-slate-700 placeholder:text-slate-300"
+                />
+                <motion.button
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={handleSubmit}
+                    disabled={!isValid}
+                    className="w-9 h-9 rounded-lg bg-elite-primary text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-opacity"
+                >
+                    <Send size={16} />
+                </motion.button>
+            </div>
+        </div>
+    );
+};
+
+const MessageInput = ({ onSubmit }: { onSubmit: (msg: string) => void }) => {
+    const [value, setValue] = useState('');
+
+    return (
+        <div className="bg-white rounded-xl border border-slate-100 shadow-sm overflow-hidden">
+            <textarea
+                value={value}
+                onChange={(e) => setValue(e.target.value)}
+                placeholder="Describe tu situación brevemente (opcional)..."
+                rows={2}
+                className="w-full p-3 text-sm bg-transparent outline-none text-slate-700 placeholder:text-slate-300 resize-none"
+            />
+            <div className="flex gap-2 p-3 pt-0">
+                <button
+                    onClick={() => onSubmit('')}
+                    className="flex-1 py-2.5 text-xs font-bold uppercase tracking-wider border border-slate-200 text-slate-500 rounded-lg hover:bg-slate-50 transition-colors"
+                >
+                    Omitir
+                </button>
+                <button
+                    onClick={() => onSubmit(value.trim())}
+                    className="flex-1 py-2.5 text-xs font-bold uppercase tracking-wider bg-elite-primary text-white rounded-lg hover:bg-emerald-800 transition-colors flex items-center justify-center gap-2"
+                >
+                    <Send size={14} /> Enviar
                 </button>
             </div>
         </div>
-    </div>
+    );
+};
+
+const SuccessCard = () => (
+    <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        className="bg-gradient-to-br from-elite-primary to-emerald-700 rounded-xl p-5 text-white text-center shadow-lg"
+    >
+        <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+            <CheckCircle size={28} className="text-white" />
+        </div>
+        <h4 className="font-bold text-base mb-1">¡Solicitud Recibida!</h4>
+        <p className="text-sm text-white/80 leading-relaxed">
+            Un agente te contactará en las próximas horas. Para atención inmediata llama al <strong>(305) 733-4047</strong>.
+        </p>
+    </motion.div>
 );
