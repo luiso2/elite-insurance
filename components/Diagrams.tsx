@@ -28,16 +28,16 @@ export const SurfaceCodeDiagram: React.FC = () => {
     const score = (activeCoverages.length / coverages.length) * 100;
 
     return (
-        <div className="flex flex-col items-center p-8 glass-panel rounded-2xl w-full max-w-lg mx-auto relative overflow-hidden">
+        <div className="flex flex-col items-center p-4 sm:p-6 md:p-8 glass-panel rounded-2xl w-full max-w-lg mx-auto relative overflow-hidden">
             {/* Background decoration */}
             <div className="absolute top-0 right-0 w-32 h-32 bg-elite-primary/10 rounded-full blur-3xl -z-10"></div>
 
-            <h3 className="font-serif text-2xl mb-2 text-elite-dark">Tu Escudo de Vida</h3>
-            <p className="text-sm text-gray-500 mb-8 text-center">
+            <h3 className="font-serif text-xl sm:text-2xl mb-2 text-elite-dark">Tu Escudo de Vida</h3>
+            <p className="text-xs sm:text-sm text-gray-500 mb-4 sm:mb-8 text-center">
                 Selecciona tus activos para construir una protección personalizada.
             </p>
 
-            <div className="relative w-64 h-64 flex items-center justify-center">
+            <div className="relative w-48 h-48 sm:w-56 sm:h-56 md:w-64 md:h-64 flex items-center justify-center">
                 {/* Central Shield */}
                 <motion.div
                     animate={{ scale: 1 + (activeCoverages.length * 0.05) }}
@@ -127,10 +127,10 @@ export const TransformerDecoderDiagram: React.FC = () => {
     }, []);
 
     return (
-        <div className="flex flex-col md:flex-row items-center gap-8 w-full my-8">
+        <div className="flex flex-col md:flex-row items-center gap-4 sm:gap-6 md:gap-8 w-full my-4 sm:my-8">
 
             {/* Left: The Visual Scanner */}
-            <div className="relative w-full md:w-1/2 h-80 bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+            <div className="relative w-full md:w-1/2 h-56 sm:h-72 md:h-80 bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
                 {/* Mock Image of a Car Damage */}
                 <div className="absolute inset-0 bg-cover bg-center opacity-60" style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1598555986561-c852033c4112?q=80&w=2070&auto=format&fit=crop)' }}></div>
 
@@ -231,13 +231,13 @@ export const PerformanceMetricDiagram: React.FC = () => {
     const standardCost = monthlyCost * 1.4; // 40% more expensive elsewhere
 
     return (
-        <div className="flex flex-col md:flex-row gap-8 items-center p-8 glass-panel rounded-2xl my-8 w-full shadow-xl">
-            <div className="flex-1 min-w-[240px]">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center p-4 sm:p-6 md:p-8 glass-panel rounded-2xl my-4 sm:my-8 w-full shadow-xl">
+            <div className="flex-1 w-full">
                 <div className="inline-block px-3 py-1 bg-elite-accent/10 text-elite-accent text-xs font-bold rounded-full mb-4">
                     AHORRO INTELIGENTE
                 </div>
-                <h3 className="font-serif text-2xl mb-2 text-elite-dark">Transparencia Total</h3>
-                <p className="text-gray-600 text-sm mb-6 leading-relaxed">
+                <h3 className="font-serif text-xl sm:text-2xl mb-2 text-elite-dark">Transparencia Total</h3>
+                <p className="text-gray-600 text-xs sm:text-sm mb-4 sm:mb-6 leading-relaxed">
                     Ajusta tu prima mensual. Sin comisiones ocultas, sin agentes agresivos. Solo cobertura pura.
                 </p>
 
@@ -258,7 +258,7 @@ export const PerformanceMetricDiagram: React.FC = () => {
                 </div>
             </div>
 
-            <div className="relative w-full md:w-64 h-72 bg-white/50 rounded-xl border border-white/40 p-6 flex justify-around items-end shadow-inner overflow-visible">
+            <div className="relative w-full sm:w-64 h-56 sm:h-64 md:h-72 bg-white/50 rounded-xl border border-white/40 p-4 sm:p-6 flex justify-around items-end shadow-inner overflow-visible">
                 {/* Traditional Bar */}
                 <div className="w-16 flex flex-col justify-end items-center h-full z-10 group relative">
                     <motion.div

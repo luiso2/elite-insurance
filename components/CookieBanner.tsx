@@ -31,7 +31,7 @@ export const CookieBanner = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:w-[400px] z-50"
+          className="fixed bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 md:left-auto md:right-6 md:w-[400px] z-50"
         >
           <div className="glass-panel-dark p-6 rounded-2xl shadow-2xl border border-white/10 backdrop-blur-xl relative overflow-hidden">
              <div className="absolute -top-10 -right-10 w-32 h-32 bg-elite-primary/20 rounded-full blur-3xl"></div>
@@ -41,7 +41,7 @@ export const CookieBanner = () => {
                 <Cookie size={24} />
               </div>
               <div className="flex-1">
-                <h4 className="text-white font-serif text-lg mb-2">Preferencias de Privacidad</h4>
+                <h4 className="text-white font-serif text-base sm:text-lg mb-2">Preferencias de Privacidad</h4>
                 <p className="text-slate-300 text-xs leading-relaxed mb-4">
                   Utilizamos cookies para personalizar tu experiencia y analizar nuestro tráfico. Tu privacidad es nuestra prioridad.
                 </p>

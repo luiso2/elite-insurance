@@ -35,9 +35,9 @@ const FAQItem = ({ question, answer, isOpen, onClick }: { question: string, answ
     <div className="border-b border-gray-200 last:border-0">
       <button
         onClick={onClick}
-        className="w-full py-6 flex items-center justify-between text-left group focus:outline-none"
+        className="w-full py-4 sm:py-6 flex items-center justify-between text-left group focus:outline-none gap-4"
       >
-        <span className={`font-serif text-lg transition-colors duration-300 ${isOpen ? 'text-elite-primary font-medium' : 'text-elite-dark group-hover:text-elite-primary'}`}>
+        <span className={`font-serif text-base sm:text-lg transition-colors duration-300 ${isOpen ? 'text-elite-primary font-medium' : 'text-elite-dark group-hover:text-elite-primary'}`}>
           {question}
         </span>
         <div className={`p-2 rounded-full transition-all duration-300 ${isOpen ? 'bg-elite-primary text-white rotate-180' : 'bg-gray-100 text-gray-500 group-hover:bg-elite-primary/20'}`}>
@@ -53,7 +53,7 @@ const FAQItem = ({ question, answer, isOpen, onClick }: { question: string, answ
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="pb-6 text-slate-600 leading-relaxed font-light">
+            <div className="pb-4 sm:pb-6 text-sm sm:text-base text-slate-600 leading-relaxed font-light">
               {answer}
             </div>
           </motion.div>
@@ -67,17 +67,17 @@ export const FAQSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 bg-[#F5F5F7] relative">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <div className="text-center mb-16">
+    <section id="faq" className="py-12 md:py-24 bg-[#F5F5F7] relative">
+      <div className="container mx-auto px-4 sm:px-6 max-w-4xl">
+        <div className="text-center mb-8 sm:mb-12 md:mb-16">
           <div className="inline-flex items-center gap-2 mb-3 text-xs font-bold tracking-widest text-elite-primary uppercase">
             <HelpCircle size={14} />
             <span>Dudas Frecuentes</span>
           </div>
-          <h2 className="font-serif text-4xl text-elite-dark">Claridad ante todo</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-elite-dark">Claridad ante todo</h2>
         </div>
 
-        <div className="glass-panel p-8 md:p-12 rounded-2xl shadow-sm bg-white/60">
+        <div className="glass-panel p-4 sm:p-6 md:p-12 rounded-2xl shadow-sm bg-white/60">
           {faqData.map((item, index) => (
             <FAQItem
               key={index}

@@ -9,14 +9,13 @@ export const ImpactStats = () => {
     ];
 
     return (
-        <section className="py-20 bg-elite-primary text-elite-dark relative overflow-hidden">
-            {/* Decorative Background */}
+        <section className="py-12 md:py-20 bg-elite-primary text-elite-dark relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
-                <div className="absolute top-[-50%] left-[-10%] w-[800px] h-[800px] rounded-full bg-white blur-[100px]"></div>
+                <div className="absolute top-[-50%] left-[-10%] w-[400px] md:w-[800px] h-[400px] md:h-[800px] rounded-full bg-white blur-[100px]"></div>
             </div>
 
-            <div className="container mx-auto px-6 relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div className="container mx-auto px-4 sm:px-6 relative z-10">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 text-center">
                     {stats.map((stat, i) => (
                         <motion.div
                             key={i}
@@ -26,11 +25,11 @@ export const ImpactStats = () => {
                             transition={{ duration: 0.6, delay: stat.delay, type: "spring" }}
                             className="flex flex-col items-center"
                         >
-                            <div className="p-4 bg-white/20 rounded-full mb-4 backdrop-blur-sm">
-                                <stat.icon size={32} className="text-white" />
+                            <div className="p-3 sm:p-4 bg-white/20 rounded-full mb-3 sm:mb-4 backdrop-blur-sm">
+                                <stat.icon size={28} className="text-white sm:[&]:w-8 sm:[&]:h-8" />
                             </div>
-                            <h3 className="text-5xl md:text-6xl font-serif font-bold mb-2 text-white">{stat.value}</h3>
-                            <p className="text-sm font-bold uppercase tracking-widest text-elite-dark/70">{stat.label}</p>
+                            <h3 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-bold mb-2 text-white">{stat.value}</h3>
+                            <p className="text-xs sm:text-sm font-bold uppercase tracking-widest text-elite-dark/70">{stat.label}</p>
                         </motion.div>
                     ))}
                 </div>
@@ -68,19 +67,19 @@ export const LifestyleGallery = () => {
     ];
 
     return (
-        <section className="py-24 bg-white">
-            <div className="container mx-auto px-6">
+        <section className="py-12 md:py-24 bg-white">
+            <div className="container mx-auto px-4 sm:px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="text-center mb-16"
+                    className="text-center mb-8 md:mb-16"
                 >
                     <div className="inline-block mb-3 text-xs font-bold tracking-widest text-elite-primary uppercase">Estilo de Vida</div>
-                    <h2 className="font-serif text-3xl md:text-5xl text-elite-dark">Protección para cada momento</h2>
+                    <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl text-elite-dark">Protección para cada momento</h2>
                 </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[300px]">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 auto-rows-[200px] sm:auto-rows-[250px] md:auto-rows-[300px]">
                     {items.map((item, i) => (
                         <motion.div
                             key={i}
@@ -98,12 +97,12 @@ export const LifestyleGallery = () => {
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300"></div>
 
-                            <div className="absolute bottom-0 left-0 p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                <p className="text-elite-primary text-xs font-bold uppercase tracking-widest mb-2">{item.category}</p>
+                            <div className="absolute bottom-0 left-0 p-4 sm:p-6 md:p-8 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                                <p className="text-elite-primary text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-1 sm:mb-2">{item.category}</p>
                                 <div className="flex justify-between items-end">
-                                    <h3 className="text-white font-serif text-2xl">{item.title}</h3>
-                                    <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                        <ArrowRight size={18} className="text-white" />
+                                    <h3 className="text-white font-serif text-lg sm:text-xl md:text-2xl">{item.title}</h3>
+                                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                        <ArrowRight size={16} className="text-white" />
                                     </div>
                                 </div>
                             </div>

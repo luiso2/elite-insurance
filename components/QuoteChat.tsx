@@ -213,7 +213,7 @@ export const QuoteChatModal: React.FC<QuoteChatModalProps> = ({ isOpen, onClose 
                         </div>
 
                         {/* Messages */}
-                        <div className="flex-1 overflow-y-auto bg-[#F8FAFB] p-4 space-y-4 min-h-[300px] max-h-[50vh]">
+                        <div className="flex-1 overflow-y-auto bg-[#F8FAFB] p-3 sm:p-4 space-y-3 sm:space-y-4 min-h-[250px] sm:min-h-[300px] max-h-[55vh] sm:max-h-[50vh]">
                             {messages.map((msg) => (
                                 <motion.div
                                     key={msg.id}
@@ -278,7 +278,7 @@ export const QuoteChatModal: React.FC<QuoteChatModalProps> = ({ isOpen, onClose 
 // ─── WIDGET COMPONENTS ────────────────────────
 
 const InsuranceSelector = ({ onSelect }: { onSelect: (type: string) => void }) => (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {insuranceTypes.map((type) => (
             <motion.button
                 key={type.id}

@@ -50,9 +50,9 @@ const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
     return (
         <>
             <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
-                <div className="container mx-auto px-6 flex justify-between items-center">
+                <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
                     <Link to="/" className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-10 md:h-12 w-auto" />
+                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-8 sm:h-10 md:h-12 w-auto" />
                     </Link>
 
                     <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-slate-600">
@@ -188,11 +188,11 @@ const LandingPage = () => {
                 <LifestyleGallery />
 
                 {/* Services */}
-                <section id="services" className="py-16 md:py-24 relative">
+                <section id="services" className="py-12 md:py-24 relative">
                     <div className="absolute top-20 left-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
                     <div className="absolute top-20 right-0 w-96 h-96 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
 
-                    <div className="container mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-12 items-center relative z-10">
+                    <div className="container mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center relative z-10">
                         <motion.div
                             initial={{ opacity: 0, x: -50 }}
                             whileInView={{ opacity: 1, x: 0 }}
@@ -201,7 +201,7 @@ const LandingPage = () => {
                             className="md:col-span-5"
                         >
                             <div className="inline-block mb-3 text-xs font-bold tracking-widest text-elite-primary uppercase">Nuestra Filosofía</div>
-                            <h2 className="font-serif text-3xl md:text-4xl mb-6 leading-tight text-elite-dark">Adaptabilidad Total</h2>
+                            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4 sm:mb-6 leading-tight text-elite-dark">Adaptabilidad Total</h2>
                             <div className="w-20 h-1.5 bg-elite-primary mb-8 rounded-full"></div>
                             <p className="text-lg text-slate-600 leading-relaxed mb-6">
                                 La vida no es estática, tu seguro tampoco debería serlo. En <strong>Elite Insurance</strong>, creamos pólizas que fluyen contigo.
@@ -244,24 +244,24 @@ const LandingPage = () => {
                 <ImpactStats />
 
                 {/* Process / AI Section */}
-                <section id="process" className="py-16 md:py-24 bg-elite-dark text-white overflow-hidden relative">
+                <section id="process" className="py-12 md:py-24 bg-elite-dark text-white overflow-hidden relative">
                     <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
                         <div className="w-[500px] h-[500px] rounded-full bg-elite-accent blur-[120px] absolute top-[-100px] left-[-100px]"></div>
                         <div className="w-[500px] h-[500px] rounded-full bg-elite-primary blur-[120px] absolute bottom-[-100px] right-[-100px]"></div>
                     </div>
 
-                    <div className="container mx-auto px-6 relative z-10">
+                    <div className="container mx-auto px-4 sm:px-6 relative z-10">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}
-                            className="text-center max-w-2xl mx-auto mb-16"
+                            className="text-center max-w-2xl mx-auto mb-8 md:mb-16"
                         >
-                            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-elite-primary text-xs font-bold tracking-widest uppercase rounded-full mb-6 border border-white/10">
+                            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-elite-primary text-xs font-bold tracking-widest uppercase rounded-full mb-4 sm:mb-6 border border-white/10">
                                 VISION ARTIFICIAL
                             </div>
-                            <h2 className="font-serif text-3xl md:text-5xl mb-6 text-white">Análisis de Reclamos en Tiempo Real</h2>
+                            <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl mb-4 sm:mb-6 text-white">Análisis de Reclamos en Tiempo Real</h2>
                             <p className="text-lg text-slate-300">
                                 Nuestra red neuronal evalúa daños al instante, eliminando días de espera y burocracia.
                             </p>
@@ -278,9 +278,9 @@ const LandingPage = () => {
                 </section>
 
                 {/* Savings */}
-                <section id="savings" className="py-16 md:py-24 bg-[#F5F5F7]">
-                    <div className="container mx-auto px-6">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <section id="savings" className="py-12 md:py-24 bg-[#F5F5F7]">
+                    <div className="container mx-auto px-4 sm:px-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
                             <motion.div
                                 initial={{ opacity: 0, x: -50 }}
                                 whileInView={{ opacity: 1, x: 0 }}
@@ -297,8 +297,8 @@ const LandingPage = () => {
                                 className="pl-0 lg:pl-10"
                             >
                                 <div className="inline-block mb-3 text-xs font-bold tracking-widest text-slate-400 uppercase">TU BOLSILLO IMPORTA</div>
-                                <h2 className="font-serif text-3xl md:text-4xl mb-6 text-elite-dark">Precios Justos, Cobertura Real</h2>
-                                <p className="text-lg text-slate-600 mb-6 leading-relaxed">
+                                <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4 sm:mb-6 text-elite-dark">Precios Justos, Cobertura Real</h2>
+                                <p className="text-sm sm:text-base md:text-lg text-slate-600 mb-4 sm:mb-6 leading-relaxed">
                                     Al digitalizar nuestros procesos, eliminamos costos operativos innecesarios. Esos ahorros van directamente a reducir tu prima mensual.
                                 </p>
                                 <div className="p-6 bg-white border border-slate-100 rounded-xl shadow-lg border-l-4 border-l-elite-primary">
@@ -315,8 +315,8 @@ const LandingPage = () => {
                 <PhysicalPresenceSection />
 
                 {/* Agents */}
-                <section id="agents" className="py-16 md:py-24 bg-white">
-                    <div className="container mx-auto px-6">
+                <section id="agents" className="py-12 md:py-24 bg-white">
+                    <div className="container mx-auto px-4 sm:px-6">
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -325,7 +325,7 @@ const LandingPage = () => {
                             className="text-center mb-16"
                         >
                             <div className="inline-block mb-3 text-xs font-bold tracking-widest text-elite-primary uppercase">NUESTRO EQUIPO</div>
-                            <h2 className="font-serif text-3xl md:text-5xl mb-4 text-elite-dark">Expertos Reales</h2>
+                            <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl mb-4 text-elite-dark">Expertos Reales</h2>
                             <p className="text-slate-500 max-w-2xl mx-auto">Conoce al equipo de élite detrás de tu tranquilidad.</p>
                         </motion.div>
                         <div className="flex flex-col md:flex-row gap-8 justify-center items-center flex-wrap">
@@ -349,11 +349,11 @@ const LandingPage = () => {
 
 const Footer = () => {
     return (
-        <footer className="bg-elite-dark text-slate-400 py-16 border-t border-slate-800">
-            <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between gap-12">
+        <footer className="bg-elite-dark text-slate-400 py-10 md:py-16 border-t border-slate-800">
+            <div className="container mx-auto px-4 sm:px-6 flex flex-col md:flex-row justify-between gap-8 md:gap-12">
                 <div className="md:w-1/3">
                     <div className="text-white font-serif font-bold text-2xl mb-4 flex items-center gap-3">
-                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-10 w-auto brightness-0 invert" />
+                        <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-8 sm:h-10 w-auto brightness-0 invert" />
                     </div>
                     <p className="text-sm leading-relaxed mb-6">
                         Redefiniendo la protección con elegancia, tecnología y un toque humano. Tu futuro, asegurado con estilo.
@@ -364,7 +364,7 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-8 md:w-1/3 text-sm">
+                <div className="grid grid-cols-2 gap-6 sm:gap-8 md:w-1/3 text-sm">
                     <div>
                         <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-xs">Compañía</h4>
                         <ul className="space-y-2">
