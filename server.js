@@ -62,7 +62,7 @@ app.get('/api/leads', async (_req, res) => {
 app.use(express.static(path.join(__dirname, 'dist')));
 
 // SPA fallback — all non-API routes serve index.html
-app.get('*', (_req, res) => {
+app.get('/{*splat}', (_req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
