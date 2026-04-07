@@ -329,7 +329,7 @@ const Footer = () => {
                         Redefiniendo la protección con elegancia, tecnología y un toque humano. Tu futuro, asegurado con estilo.
                     </p>
                     <div className="flex gap-4">
-                        <a href="tel:3057334047" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-elite-primary hover:text-elite-dark transition-colors cursor-pointer" aria-label="Llamar"><Phone size={14} /></a>
+                        <a href="tel:7868172907" className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-elite-primary hover:text-elite-dark transition-colors cursor-pointer" aria-label="Llamar"><Phone size={14} /></a>
                         <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-elite-primary hover:text-elite-dark transition-colors cursor-pointer"><Users size={14} /></div>
                     </div>
                 </div>

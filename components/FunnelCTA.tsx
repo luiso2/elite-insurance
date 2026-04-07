@@ -60,10 +60,10 @@ export const FunnelCTA = ({ onOpenChat, variant = 'dark' }: { onOpenChat: () => 
                             Cotizar Ahora <ArrowRight size={16} />
                         </button>
                         <a
-                            href="tel:3057334047"
+                            href="tel:7868172907"
                             className={`w-full sm:w-auto px-6 sm:px-8 py-3 rounded-full font-bold text-sm border transition-all flex items-center justify-center gap-2 ${s.btnAlt}`}
                         >
-                            <Phone size={16} /> (305) 733-4047
+                            <Phone size={16} /> (786) 817-2907
                         </a>
                     </div>
                 </motion.div>

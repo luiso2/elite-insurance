@@ -200,8 +200,8 @@ export const AboutPage: React.FC<PageProps> = ({ onBack }) => (
             <h2 className="font-serif text-3xl text-elite-dark mb-4">¿Listo para hablar con un experto?</h2>
             <p className="text-slate-500 mb-8 max-w-xl mx-auto">Visítanos en nuestra oficina o contáctanos directamente. Estamos aquí para ayudarte a encontrar la protección perfecta.</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="tel:3057334047" className="flex items-center gap-2 px-8 py-3 bg-elite-dark text-white rounded-full hover:bg-slate-800 transition-all shadow-lg">
-                    <Phone size={18} /> (305) 733-4047
+                <a href="tel:7868172907" className="flex items-center gap-2 px-8 py-3 bg-elite-dark text-white rounded-full hover:bg-slate-800 transition-all shadow-lg">
+                    <Phone size={18} /> (786) 817-2907
                 </a>
                 <a href="mailto:info@eliteinsurance.com" className="flex items-center gap-2 px-8 py-3 border border-elite-dark text-elite-dark rounded-full hover:bg-elite-dark hover:text-white transition-all">
                     <Mail size={18} /> Enviar Email
@@ -295,7 +295,7 @@ const TermsContent = () => (
             <p className="font-bold text-elite-dark">Elite Insurance</p>
             <p>5545 SW 8th St, Suite 204</p>
             <p>Coral Gables, FL 33134</p>
-            <p>Teléfono: (305) 733-4047</p>
+            <p>Teléfono: (786) 817-2907</p>
             <p>Email: info@eliteinsurance.com</p>
         </div>
     </>
@@ -390,7 +390,7 @@ const PrivacyContent = () => (
             <p className="font-bold text-elite-dark">Elite Insurance — Oficial de Privacidad</p>
             <p>5545 SW 8th St, Suite 204</p>
             <p>Coral Gables, FL 33134</p>
-            <p>Teléfono: (305) 733-4047</p>
+            <p>Teléfono: (786) 817-2907</p>
             <p>Email: privacy@eliteinsurance.com</p>
         </div>
     </>
@@ -680,7 +680,7 @@ export const PressPage: React.FC<PageProps> = ({ onBack }) => (
                         </div>
                         <div className="flex items-center gap-3 text-sm text-slate-600">
                             <Phone size={16} className="text-elite-primary" />
-                            <span>(305) 733-4047</span>
+                            <span>(786) 817-2907</span>
                         </div>
                         <div className="flex items-center gap-3 text-sm text-slate-600">
                             <MapPin size={16} className="text-elite-primary" />

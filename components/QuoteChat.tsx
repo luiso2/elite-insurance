@@ -156,7 +156,7 @@ export const QuoteChatModal: React.FC<QuoteChatModalProps> = ({ isOpen, onClose,
             setTyping(true);
             setTimeout(() => {
                 addAiMessage(
-                    `Gracias, ${finalData.name.split(' ')[0]}. Hemos recibido tu información. Te contactaremos pronto al ${finalData.phone}. Si necesitas atención inmediata, llama al (305) 733-4047.`
+                    `Gracias, ${finalData.name.split(' ')[0]}. Hemos recibido tu información. Te contactaremos pronto al ${finalData.phone}. Si necesitas atención inmediata, llama al (786) 817-2907.`
                 );
                 setTyping(false);
                 setSubmitting(false);
@@ -279,7 +279,7 @@ export const QuoteChatModal: React.FC<QuoteChatModalProps> = ({ isOpen, onClose,
                         {/* Footer */}
                         <div className="bg-white px-4 py-2.5 border-t border-slate-100 flex items-center justify-between">
                             <p className="text-[10px] text-slate-300">
-                                {submitting ? 'Enviando...' : '(305) 733-4047'}
+                                {submitting ? 'Enviando...' : '(786) 817-2907'}
                             </p>
                             <a href="https://merktop.com/" target="_blank" rel="noopener noreferrer" className="text-[10px] font-bold tracking-wider text-slate-300 hover:text-elite-primary transition-colors flex items-center gap-1">
                                 Powered by <span className="text-elite-primary">Merktop</span>
@@ -488,7 +488,7 @@ const SuccessCard = () => (
             </motion.div>
             <h4 className="font-bold text-lg mb-2">¡Solicitud Recibida!</h4>
             <p className="text-sm text-white/80 leading-relaxed">
-                Un agente te contactará en las próximas horas. Para atención inmediata llama al <strong>(305) 733-4047</strong>.
+                Un agente te contactará en las próximas horas. Para atención inmediata llama al <strong>(786) 817-2907</strong>.
             </p>
         </div>
     </motion.div>
