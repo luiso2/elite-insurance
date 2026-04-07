@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
-import { SurfaceCodeDiagram, TransformerDecoderDiagram, PerformanceMetricDiagram } from './components/Diagrams';
+import { PerformanceMetricDiagram } from './components/Diagrams';
 import { FAQSection } from './components/FAQ';
 import { CookieBanner } from './components/CookieBanner';
 import { TrustBanner } from './components/TrustBanner';
@@ -9,10 +9,12 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { NewsletterSection } from './components/NewsletterSection';
 import { AgentCard } from './components/AgentCard';
 import { PhysicalPresenceSection } from './components/PhysicalPresenceSection';
-import { ImpactStats, LifestyleGallery } from './components/LandingSections';
+import { ImpactStats } from './components/LandingSections';
+import { ServicesSection } from './components/ServicesSection';
+import { FunnelCTA, HowItWorksSection } from './components/FunnelCTA';
 import { AboutPage, LegalPage, CareersPage, PressPage } from './components/SecondaryPages';
 import { QuoteChatModal } from './components/QuoteChat';
-import { ArrowDown, Menu, X, ShieldCheck, Phone, Users } from 'lucide-react';
+import { ArrowDown, Menu, X, Phone, Users } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
@@ -184,100 +186,25 @@ const LandingPage = () => {
             </header>
 
             <main>
+                {/* 1. TRUST — Social proof inmediato */}
                 <TrustBanner />
-                <LifestyleGallery />
 
-                {/* Services */}
-                <section id="services" className="py-12 md:py-24 relative">
-                    <div className="absolute top-20 left-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
-                    <div className="absolute top-20 right-0 w-96 h-96 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+                {/* 2. SERVICIOS — El usuario ve exactamente qué ofrecemos */}
+                <ServicesSection onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} />
 
-                    <div className="container mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center relative z-10">
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            className="md:col-span-5"
-                        >
-                            <div className="inline-block mb-3 text-xs font-bold tracking-widest text-elite-primary uppercase">Nuestra Filosofía</div>
-                            <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4 sm:mb-6 leading-tight text-elite-dark">Adaptabilidad Total</h2>
-                            <div className="w-20 h-1.5 bg-elite-primary mb-8 rounded-full"></div>
-                            <p className="text-lg text-slate-600 leading-relaxed mb-6">
-                                La vida no es estática, tu seguro tampoco debería serlo. En <strong>Elite Insurance</strong>, creamos pólizas que fluyen contigo.
-                            </p>
-                            <ul className="space-y-4 text-slate-600">
-                                {["Cobertura Todo Riesgo", "Asistencia 24/7 Global", "Cancelación Flexible"].map((item, i) => (
-                                    <motion.li
-                                        key={item}
-                                        initial={{ opacity: 0, x: -20 }}
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: 0.1 * (i + 1) }}
-                                        viewport={{ once: true }}
-                                        className="flex items-center gap-3"
-                                    >
-                                        <motion.div
-                                            whileInView={{ scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] }}
-                                            transition={{ duration: 1, delay: 0.2 + (i * 0.1) }}
-                                            viewport={{ once: true }}
-                                        >
-                                            <ShieldCheck className="text-elite-accent" />
-                                        </motion.div>
-                                        {item}
-                                    </motion.li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            className="md:col-span-7"
-                        >
-                            <SurfaceCodeDiagram />
-                        </motion.div>
-                    </div>
-                </section>
+                {/* 3. CTA #1 — Primera oportunidad de conversión */}
+                <FunnelCTA onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} variant="primary" />
 
-                <FeatureGrid />
+                {/* 4. CÓMO FUNCIONA — Reduce fricción mostrando lo fácil que es */}
+                <HowItWorksSection onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} />
+
+                {/* 5. CREDIBILIDAD — Stats de impacto */}
                 <ImpactStats />
 
-                {/* Process / AI Section */}
-                <section id="process" className="py-12 md:py-24 bg-elite-dark text-white overflow-hidden relative">
-                    <div className="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
-                        <div className="w-[500px] h-[500px] rounded-full bg-elite-accent blur-[120px] absolute top-[-100px] left-[-100px]"></div>
-                        <div className="w-[500px] h-[500px] rounded-full bg-elite-primary blur-[120px] absolute bottom-[-100px] right-[-100px]"></div>
-                    </div>
+                {/* 6. DIFERENCIADORES — Por qué somos mejores */}
+                <FeatureGrid />
 
-                    <div className="container mx-auto px-4 sm:px-6 relative z-10">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            className="text-center max-w-2xl mx-auto mb-8 md:mb-16"
-                        >
-                            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-elite-primary text-xs font-bold tracking-widest uppercase rounded-full mb-4 sm:mb-6 border border-white/10">
-                                VISION ARTIFICIAL
-                            </div>
-                            <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl mb-4 sm:mb-6 text-white">Análisis de Reclamos en Tiempo Real</h2>
-                            <p className="text-lg text-slate-300">
-                                Nuestra red neuronal evalúa daños al instante, eliminando días de espera y burocracia.
-                            </p>
-                        </motion.div>
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                        >
-                            <TransformerDecoderDiagram />
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* Savings */}
+                {/* 7. AHORRO — Incentivo financiero */}
                 <section id="savings" className="py-12 md:py-24 bg-[#F5F5F7]">
                     <div className="container mx-auto px-4 sm:px-6">
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16 items-center">
@@ -294,27 +221,31 @@ const LandingPage = () => {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.8 }}
-                                className="pl-0 lg:pl-10"
+                                className="pl-0 lg:pl-6"
                             >
                                 <div className="inline-block mb-3 text-xs font-bold tracking-widest text-slate-400 uppercase">TU BOLSILLO IMPORTA</div>
                                 <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl mb-4 sm:mb-6 text-elite-dark">Precios Justos, Cobertura Real</h2>
                                 <p className="text-sm sm:text-base md:text-lg text-slate-600 mb-4 sm:mb-6 leading-relaxed">
-                                    Al digitalizar nuestros procesos, eliminamos costos operativos innecesarios. Esos ahorros van directamente a reducir tu prima mensual.
+                                    Al trabajar con múltiples aseguradoras, comparamos precios por ti. Esos ahorros van directamente a reducir tu prima mensual — hasta un 40% menos.
                                 </p>
-                                <div className="p-6 bg-white border border-slate-100 rounded-xl shadow-lg border-l-4 border-l-elite-primary">
-                                    <p className="font-serif italic text-xl text-slate-800 mb-4">
-                                        "Elite Insurance transformó mi visión de los seguros. Pasé de sentirme obligado a sentirme verdaderamente protegido y valorado."
+                                <div className="p-4 sm:p-6 bg-white border border-slate-100 rounded-xl shadow-lg border-l-4 border-l-elite-primary">
+                                    <p className="font-serif italic text-base sm:text-xl text-slate-800 mb-3">
+                                        "Elite Insurance me ahorró $1,200 al año en mi seguro de auto. El proceso fue rápido y sin presión."
                                     </p>
-                                    <span className="text-sm font-bold text-slate-500 tracking-wider uppercase">— Sofia Mendez, Cliente Premium</span>
+                                    <span className="text-xs sm:text-sm font-bold text-slate-500 tracking-wider uppercase">— Sofia Mendez, Cliente desde 2024</span>
                                 </div>
                             </motion.div>
                         </div>
                     </div>
                 </section>
 
+                {/* 8. CTA #2 — Segunda oportunidad */}
+                <FunnelCTA onOpenChat={() => document.dispatchEvent(new CustomEvent('open-chat'))} variant="dark" />
+
+                {/* 9. CONFIANZA — Oficina real, equipo real */}
                 <PhysicalPresenceSection />
 
-                {/* Agents */}
+                {/* 10. EQUIPO — Conexión personal */}
                 <section id="agents" className="py-12 md:py-24 bg-white">
                     <div className="container mx-auto px-4 sm:px-6">
                         <motion.div
@@ -322,26 +253,26 @@ const LandingPage = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}
-                            className="text-center mb-16"
+                            className="text-center mb-10 md:mb-16"
                         >
                             <div className="inline-block mb-3 text-xs font-bold tracking-widest text-elite-primary uppercase">NUESTRO EQUIPO</div>
                             <h2 className="font-serif text-2xl sm:text-3xl md:text-5xl mb-4 text-elite-dark">Expertos Reales</h2>
-                            <p className="text-slate-500 max-w-2xl mx-auto">Conoce al equipo de élite detrás de tu tranquilidad.</p>
+                            <p className="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto">No somos un call center. Somos agentes licenciados en Florida que entienden tu comunidad.</p>
                         </motion.div>
                         <div className="flex flex-col md:flex-row gap-8 justify-center items-center flex-wrap">
-                            <AgentCard
-                                name="Yetsy Betancourt"
-                                role="Fundadora & CEO"
-                                img="/assets/images/210A1740.jpg"
-                                delay="0s"
-                            />
+                            <AgentCard name="Yetsy Betancourt" role="Fundadora & CEO" img="/assets/images/210A1740.jpg" delay="0s" />
                         </div>
                     </div>
                 </section>
 
+                {/* 11. SOCIAL PROOF — Testimonios */}
                 <TestimonialsSection />
-                <NewsletterSection />
+
+                {/* 12. OBJECIONES — FAQ resuelve dudas */}
                 <FAQSection />
+
+                {/* 13. CTA FINAL — Última oportunidad + Newsletter */}
+                <NewsletterSection />
             </main>
         </>
     );
@@ -400,6 +331,13 @@ const App = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [location.pathname]);
+
+    // Listen for custom open-chat events from funnel CTAs
+    useEffect(() => {
+        const handler = () => setShowChat(true);
+        document.addEventListener('open-chat', handler);
+        return () => document.removeEventListener('open-chat', handler);
+    }, []);
 
     return (
         <div className="min-h-screen bg-[#F5F5F7] text-slate-800 selection:bg-elite-primary selection:text-white font-sans">
