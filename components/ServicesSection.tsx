@@ -18,7 +18,7 @@ const services = [
             'Reemplazo de vehículo nuevo',
             'Cobertura de alquiler de auto',
         ],
-        startingAt: '$49',
+        startingAt: null,
         popular: true,
     },
     {
@@ -36,7 +36,7 @@ const services = [
             'Protección contra huracanes',
             'Seguro para inquilinos (Renters)',
         ],
-        startingAt: '$85',
+        startingAt: null,
         popular: false,
     },
     {
@@ -54,7 +54,7 @@ const services = [
             'Cobertura para gastos funerarios',
             'Acumulación de valor en efectivo',
         ],
-        startingAt: '$25',
+        startingAt: null,
         popular: false,
     },
     {
@@ -72,7 +72,7 @@ const services = [
             'Planes de corto plazo',
             'Cobertura de medicamentos recetados',
         ],
-        startingAt: '$150',
+        startingAt: null,
         popular: false,
     },
     {
@@ -90,7 +90,7 @@ const services = [
             'Póliza de dueño de negocio (BOP)',
             'Errores y omisiones (E&O)',
         ],
-        startingAt: '$120',
+        startingAt: null,
         popular: false,
     },
     {
@@ -108,7 +108,7 @@ const services = [
             'Evaluación de zona de riesgo gratis',
             'Hasta $250,000 en estructura',
         ],
-        startingAt: '$40',
+        startingAt: null,
         popular: true,
     },
     {
@@ -126,7 +126,7 @@ const services = [
             'Cobertura mundial',
             'Defensa legal incluida',
         ],
-        startingAt: '$20',
+        startingAt: null,
         popular: false,
     },
     {
@@ -144,7 +144,7 @@ const services = [
             'Cobertura contra huracanes',
             'Protección para trailer',
         ],
-        startingAt: '$35',
+        startingAt: null,
         popular: false,
     },
 ];
@@ -177,13 +177,6 @@ const ServiceCard = ({ service, onQuote }: { service: typeof services[0]; onQuot
                             <p className="text-[10px] sm:text-xs text-slate-400">{service.tagline}</p>
                         </div>
                     </div>
-                </div>
-
-                {/* Price */}
-                <div className="flex items-baseline gap-1 mb-4">
-                    <span className="text-xs text-slate-400">Desde</span>
-                    <span className="font-serif text-2xl sm:text-3xl font-bold text-elite-dark">{service.startingAt}</span>
-                    <span className="text-xs text-slate-400">/mes</span>
                 </div>
 
                 {/* Description */}
