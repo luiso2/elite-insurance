@@ -180,7 +180,7 @@ const LandingPage = () => {
                         <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-6 text-elite-dark">
                             Tranquilidad <br />
                             <span className="italic font-normal text-2xl sm:text-3xl md:text-5xl block mt-3 text-gradient-elite pb-2">
-                                en estado líquido.
+                                protege lo que construyes.
                             </span>
                         </h1>
                     </motion.div>
