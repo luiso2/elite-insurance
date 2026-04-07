@@ -198,7 +198,7 @@ export const QuoteChatModal: React.FC<QuoteChatModalProps> = ({ isOpen, onClose,
                         <div className="bg-white px-5 py-4 relative border-b border-slate-100">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
-                                    <img src="/assets/images/icg-logo.jpg" alt="Insurance Connection Group" className="h-10 sm:h-11 w-auto mix-blend-multiply" />
+                                    <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-10 sm:h-11 w-auto" />
                                     <div className="flex items-center gap-1.5">
                                         <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                                         <span className="text-[10px] text-slate-400 font-medium">En línea</span>
