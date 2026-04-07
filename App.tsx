@@ -178,9 +178,9 @@ const LandingPage = () => {
                         transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     >
                         <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-6 text-elite-dark">
-                            Tranquilidad <br />
+                            Tu legado <br />
                             <span className="italic font-normal text-2xl sm:text-3xl md:text-5xl block mt-3 text-gradient-elite pb-2">
-                                protege lo que construyes.
+                                merece ser intocable.
                             </span>
                         </h1>
                     </motion.div>
