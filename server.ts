@@ -1,6 +1,7 @@
-import express from 'express';
+import express, { type Request, type Response } from 'express';
 import cors from 'cors';
 import pg from 'pg';
+import rateLimit from 'express-rate-limit';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -8,17 +9,35 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+// CORS — only allow specific origins
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(',')
+  : ['http://localhost:3000', 'http://localhost:5173'];
+
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ['GET', 'POST'],
+}));
+
 app.use(express.json());
+
+// Rate limiting for lead submissions (15 requests per 15 min per IP)
+const leadLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 15,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Demasiadas solicitudes. Intenta de nuevo en unos minutos.' },
+});
 
 // Postgres connection
 const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL || process.env.DATABASE_PUBLIC_URL,
-  ssl: process.env.DATABASE_URL ? false : { rejectUnauthorized: false }
+  ssl: process.env.DATABASE_URL ? false : { rejectUnauthorized: false },
 });
 
 // Health check
-app.get('/api/health', async (_req, res) => {
+app.get('/api/health', async (_req: Request, res: Response) => {
   try {
     await pool.query('SELECT 1');
     res.json({ status: 'ok', db: 'connected' });
@@ -27,12 +46,13 @@ app.get('/api/health', async (_req, res) => {
   }
 });
 
-// Save lead
-app.post('/api/leads', async (req, res) => {
+// Save lead (rate limited)
+app.post('/api/leads', leadLimiter, async (req: Request, res: Response) => {
   const { name, email, phone, insuranceType, message } = req.body;
 
   if (!name || !email || !phone) {
-    return res.status(400).json({ error: 'Nombre, email y teléfono son requeridos' });
+    res.status(400).json({ error: 'Nombre, email y teléfono son requeridos' });
+    return;
   }
 
   try {
@@ -47,25 +67,14 @@ app.post('/api/leads', async (req, res) => {
   }
 });
 
-// Get leads (admin)
-app.get('/api/leads', async (_req, res) => {
-  try {
-    const result = await pool.query('SELECT * FROM leads ORDER BY created_at DESC LIMIT 100');
-    res.json(result.rows);
-  } catch (err) {
-    console.error('Error fetching leads:', err);
-    res.status(500).json({ error: 'Error al obtener leads' });
-  }
-});
-
 // Serve static files from dist/
 app.use(express.static(path.join(__dirname, 'dist')));
 
-// SPA fallback — all non-API routes serve index.html
-app.get('/{*splat}', (_req, res) => {
+// SPA fallback
+app.get('/{*splat}', (_req: Request, res: Response) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, () => {
   console.log(`Elite Insurance server running on port ${PORT}`);
 });
