@@ -60,8 +60,6 @@ const Navigation = ({ onOpenChat }: { onOpenChat: () => void }) => {
                 <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
                     <Link to="/" className="flex items-center gap-2 sm:gap-3 cursor-pointer group" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <img src="/assets/images/logo.png" alt="Elite Insurance" className="h-7 sm:h-9 md:h-11 w-auto transition-transform duration-500 group-hover:scale-105" />
-                        <div className="w-px h-6 sm:h-8 bg-slate-300/50"></div>
-                        <img src="/assets/images/icg-logo.png" alt="Insurance Connection Group" className="h-6 sm:h-8 md:h-10 w-auto transition-transform duration-500 group-hover:scale-105" />
                     </Link>
 
                     <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide text-slate-600">
@@ -149,69 +147,34 @@ const LandingPage = () => {
 
     return (
         <>
-            {/* Hero Section */}
-            <header className="relative h-screen flex items-end md:items-center justify-center overflow-hidden noise-overlay">
-                <div className="absolute inset-0 z-0">
-                    <motion.img
-                        src="/assets/images/210A1819.jpg"
-                        alt="Hero Background Mobile"
-                        className="block md:hidden w-full h-full object-cover object-center"
-                        initial={{ scale: 1.1 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                    <motion.img
-                        src="/assets/images/210A1752.jpg"
-                        alt="Hero Background Desktop"
-                        className="hidden md:block w-full h-full object-cover object-center"
-                        initial={{ scale: 1.1 }}
-                        animate={{ scale: 1 }}
-                        transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#F5F5F7] via-[#F5F5F7]/60 to-white/30 md:bg-gradient-to-b md:from-white/60 md:via-white/40 md:to-[#F5F5F7]"></div>
-                </div>
+            {/* Hero Section — Banner Elite Insurance */}
+            <header className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#bcd9f0] via-[#9fcf7e] to-[#7ec33f]">
+                <motion.img
+                    src="/assets/images/elite-banner.jpg"
+                    alt="Elite Insurance — Protecting what you've built. Auto, Home, Commercial, Health, Travel, Works Comp. Llámanos para una cotización: 786-817-2907"
+                    className="relative z-10 w-full h-auto max-h-screen object-contain"
+                    initial={{ opacity: 0, scale: 1.04 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+                />
 
-                <div className="relative z-10 container mx-auto px-6 text-center pb-16 md:pb-0 md:pt-20">
-                    <motion.div
-                        initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                        <h1 className="font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-medium leading-tight mb-6 text-elite-dark">
-                            Tu legado <br />
-                            <span className="italic font-normal text-2xl sm:text-3xl md:text-5xl block mt-3 text-gradient-elite pb-2">
-                                merece ser intocable.
-                            </span>
-                        </h1>
-                    </motion.div>
-
-                    <motion.p
-                        initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        transition={{ duration: 1, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                        className="max-w-2xl mx-auto text-base md:text-xl text-slate-600 font-light leading-relaxed mb-10 glass-panel p-5 md:p-6 rounded-2xl border-none"
-                    >
-                        Elite Insurance redefine la seguridad con una experiencia fluida, transparente y diseñada para adaptarse a tu vida, no al revés.
-                    </motion.p>
-
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.9 }}
-                        className="flex justify-center"
-                    >
-                        <a href="#services" onClick={scrollToSection('services')} className="group flex flex-col items-center gap-2 text-sm font-medium text-slate-400 hover:text-elite-dark transition-colors cursor-pointer">
-                            <span className="tracking-widest text-[10px] uppercase">Descubre más</span>
-                            <motion.span
-                                animate={{ y: [0, 6, 0] }}
-                                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                                className="p-3 border border-slate-300/50 rounded-full group-hover:border-elite-primary transition-colors bg-white/50 backdrop-blur-sm shadow-lg group-hover:shadow-elite-primary/20"
-                            >
-                                <ArrowDown size={18} />
-                            </motion.span>
-                        </a>
-                    </motion.div>
-                </div>
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.9 }}
+                    className="absolute bottom-6 left-0 right-0 z-20 flex justify-center"
+                >
+                    <a href="#services" onClick={scrollToSection('services')} className="group flex flex-col items-center gap-2 text-sm font-medium text-elite-dark/70 hover:text-elite-dark transition-colors cursor-pointer">
+                        <span className="tracking-widest text-[10px] uppercase">Descubre más</span>
+                        <motion.span
+                            animate={{ y: [0, 6, 0] }}
+                            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                            className="p-3 border border-white/60 rounded-full group-hover:border-elite-primary transition-colors bg-white/60 backdrop-blur-sm shadow-lg group-hover:shadow-elite-primary/20"
+                        >
+                            <ArrowDown size={18} />
+                        </motion.span>
+                    </a>
+                </motion.div>
             </header>
 
             <main>
