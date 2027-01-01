@@ -307,9 +307,9 @@ const Footer = () => {
             </div>
             <div className="container mx-auto px-6 mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-center text-xs text-slate-600">
                 <div>&copy; 2026 Elite Insurance. Todos los derechos reservados.</div>
-                <a href="https://merktop.com/" target="_blank" rel="noopener noreferrer" className="font-bold tracking-widest uppercase flex items-center gap-1.5 opacity-70 hover:opacity-100 transition-opacity">
+                <a href="https://merktopai.com" target="_blank" rel="noopener noreferrer" className="font-bold tracking-widest uppercase flex items-center gap-1.5 opacity-70 hover:opacity-100 transition-opacity">
                     <span>Powered by</span>
-                    <span className="text-elite-primary">Merktop</span>
+                    <span className="text-elite-primary">Merktop AI</span>
                 </a>
             </div>
         </footer>
